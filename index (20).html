@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopora — Multi-Portal Commerce</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230B1F19'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23F2A93B' font-family='Georgia'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@theme {
+  --color-pine-50:#F0F5F1; --color-pine-100:#DCE9E0; --color-pine-200:#BBD3C4;
+  --color-pine-300:#92B8A2; --color-pine-400:#64997D; --color-pine-500:#437D61;
+  --color-pine-600:#2F654C; --color-pine-700:#26523E; --color-pine-800:#1E4234;
+  --color-pine-900:#16332A; --color-pine-950:#0B1F19;
+  --color-gold-100:#FDF0D7; --color-gold-200:#FADDAA; --color-gold-300:#F7CD7C;
+  --color-gold-400:#F4BC55; --color-gold-500:#F2A93B; --color-gold-600:#DB8F1F; --color-gold-700:#B57318;
+  --color-flame-100:#FDE5DC; --color-flame-500:#E4572E; --color-flame-600:#C74624;
+  --color-cream-50:#FBFAF6; --color-cream-100:#F6F4EE; --color-cream-200:#ECE9DF;
+  --color-ink-900:#17251F; --color-ink-600:#4A5A52; --color-ink-400:#7C8A82;
+  --color-line:#E4E1D6;
+  --font-display:"Space Grotesk",ui-sans-serif,sans-serif;
+  --font-body:"Manrope",ui-sans-serif,sans-serif;
+}
+</style>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);background:var(--color-cream-50);color:var(--color-ink-900);-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--color-gold-200);color:var(--color-pine-950)}
+  .font-display{font-family:var(--font-display)}
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-size:.875rem;border-radius:.65rem;padding:.65rem 1.15rem;transition:all .18s ease;cursor:pointer;border:1px solid transparent;white-space:nowrap}
+  .btn:active{transform:scale(.96)}
+  .btn-primary{background:var(--color-pine-800);color:#F7F5EE}
+  .btn-primary:hover{background:var(--color-pine-700);box-shadow:0 8px 20px -8px rgba(30,66,52,.55)}
+  .btn-gold{background:var(--color-gold-500);color:var(--color-pine-950)}
+  .btn-gold:hover{background:var(--color-gold-400);box-shadow:0 8px 22px -8px rgba(242,169,59,.7)}
+  .btn-outline{background:transparent;border-color:var(--color-line);color:var(--color-ink-900)}
+  .btn-outline:hover{border-color:var(--color-pine-600);color:var(--color-pine-700);background:var(--color-pine-50)}
+  .btn-ghost{background:transparent;color:var(--color-ink-600)}
+  .btn-ghost:hover{background:var(--color-cream-200);color:var(--color-ink-900)}
+  .btn-danger{background:var(--color-flame-500);color:#fff}
+  .btn-danger:hover{background:var(--color-flame-600)}
+  .btn-sm{padding:.4rem .75rem;font-size:.78rem;border-radius:.5rem}
+  .btn[disabled]{opacity:.5;pointer-events:none}
+  /* ---------- inputs ---------- */
+  .inp{width:100%;border:1px solid var(--color-line);background:#fff;border-radius:.6rem;padding:.6rem .85rem;font-size:.875rem;font-weight:500;color:var(--color-ink-900);transition:border .15s, box-shadow .15s;outline:none}
+  .inp:focus{border-color:var(--color-pine-500);box-shadow:0 0 0 3px rgba(67,125,97,.15)}
+  .inp-sm{padding:.35rem .55rem;font-size:.78rem;border-radius:.45rem}
+  .lbl{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-ink-600);margin-bottom:.35rem}
+  input[type=range]{accent-color:var(--color-pine-700);width:100%}
+  input[type=checkbox]{accent-color:var(--color-pine-700);width:1rem;height:1rem}
+  input[type=radio]{accent-color:var(--color-pine-700)}
+  /* ---------- surfaces ---------- */
+  .card{background:#fff;border:1px solid var(--color-line);border-radius:.9rem}
+  .chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:800;letter-spacing:.03em;padding:.22rem .55rem;border-radius:99px;white-space:nowrap;flex-shrink:0}
+  .divider{height:1px;background:var(--color-line)}
+  /* ---------- ticker ---------- */
+  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .ticker-track{display:flex;width:max-content;animation:ticker 26s linear infinite}
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  /* ---------- modal / drawer ---------- */
+  .modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;transition:opacity .22s ease;pointer-events:none}
+  .modal.show{opacity:1;pointer-events:auto}
+  .modal .backdrop{position:absolute;inset:0;background:rgba(11,31,25,.55);backdrop-filter:blur(3px)}
+  .modal .panel{position:relative;transform:translateY(18px) scale(.975);transition:transform .25s cubic-bezier(.2,.9,.3,1.2);max-height:92vh;overflow-y:auto}
+  .modal.show .panel{transform:none}
+  .drawer{position:fixed;top:0;bottom:0;right:0;z-index:85;width:min(26.5rem,100vw);background:#fff;transform:translateX(105%);transition:transform .3s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;box-shadow:-18px 0 50px -20px rgba(11,31,25,.35)}
+  .drawer.show{transform:none}
+  .drawer-backdrop{position:fixed;inset:0;z-index:84;background:rgba(11,31,25,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+  .drawer-backdrop.show{opacity:1;pointer-events:auto}
+  /* ---------- toast ---------- */
+  @keyframes toastIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+  @keyframes toastBar{from{width:100%}to{width:0}}
+  .toast{position:relative;overflow:hidden;display:flex;gap:.7rem;align-items:flex-start;background:var(--color-pine-950);color:#EDF3EE;border-radius:.7rem;padding:.8rem 1rem .95rem;width:min(22rem,calc(100vw - 2rem));box-shadow:0 18px 40px -14px rgba(11,31,25,.55);animation:toastIn .3s cubic-bezier(.2,.9,.3,1.2)}
+  .toast.out{opacity:0;transform:translateX(30px);transition:all .3s}
+  .toast .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--color-gold-500);animation:toastBar 3.2s linear forwards}
+  /* ---------- product card ---------- */
+  .pcard{transition:transform .25s ease,box-shadow .25s ease}
+  .pcard:hover{transform:translateY(-5px);box-shadow:0 22px 40px -20px rgba(23,37,31,.35)}
+  .pcard .quick{opacity:0;transform:translateY(8px);transition:all .22s ease}
+  .pcard:hover .quick{opacity:1;transform:none}
+  .imgzoom{transition:transform .5s ease}
+  .pcard:hover .imgzoom{transform:scale(1.06)}
+  /* ---------- hero ---------- */
+  .hero-dots{background-image:radial-gradient(rgba(242,169,59,.16) 1px,transparent 1px);background-size:22px 22px}
+  .slide-img{transition:transform .8s ease}
+  /* ---------- flash ---------- */
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .no-scrollbar{scrollbar-width:none}
+  @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.25}}
+  .pulse-dot{animation:pulseDot 1.2s infinite}
+  /* ---------- timeline ---------- */
+  .tl-step .tl-ic{width:2.6rem;height:2.6rem;border-radius:99px;display:flex;align-items:center;justify-content:center;border:2px solid var(--color-line);color:var(--color-ink-400);background:#fff;font-size:.95rem;transition:all .3s}
+  .tl-step.done .tl-ic{background:var(--color-pine-700);border-color:var(--color-pine-700);color:#fff}
+  .tl-step.now .tl-ic{border-color:var(--color-gold-500);color:var(--color-gold-600);box-shadow:0 0 0 5px rgba(242,169,59,.2)}
+  /* ---------- tables ---------- */
+  .tbl{width:100%;border-collapse:collapse;font-size:.83rem}
+  .tbl th{text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--color-ink-400);font-weight:800;padding:.6rem .75rem;border-bottom:1px solid var(--color-line);white-space:nowrap}
+  .tbl td{padding:.7rem .75rem;border-bottom:1px solid var(--color-cream-200);vertical-align:middle}
+  .tbl tr:hover td{background:var(--color-cream-100)}
+  /* ---------- side nav ---------- */
+  .snav{display:flex;align-items:center;gap:.75rem;padding:.68rem .9rem;border-radius:.6rem;font-weight:700;font-size:.86rem;color:#9DB8AA;cursor:pointer;transition:all .15s;border-left:3px solid transparent}
+  .snav:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .snav.active{color:#fff;background:rgba(255,255,255,.09);border-left-color:var(--color-gold-500)}
+  .snav i{width:1.2rem;text-align:center;font-size:.95rem}
+  /* ---------- portal switch ---------- */
+  body:not([data-portal="store"]) .store-only{display:none!important}
+  /* ---------- scrollbar ---------- */
+  .nice-scroll::-webkit-scrollbar{width:8px;height:8px}
+  .nice-scroll::-webkit-scrollbar-thumb{background:var(--color-cream-200);border-radius:99px}
+  .nice-scroll::-webkit-scrollbar-thumb:hover{background:var(--color-pine-200)}
+  /* ---------- misc ---------- */
+  @keyframes popCheck{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+  .pop-check{animation:popCheck .5s cubic-bezier(.2,.9,.3,1.4)}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .floaty{animation:floaty 4.5s ease-in-out infinite}
+  .dashed-code{border:2px dashed var(--color-gold-600);background:var(--color-gold-100)}
+  .pay-opt{cursor:pointer}
+  .pay-opt input{position:absolute;opacity:0;pointer-events:none}
+  .pay-opt .pay-box{border:1.5px solid var(--color-line);border-radius:.7rem;transition:all .15s}
+  .pay-opt input:checked + .pay-box{border-color:var(--color-pine-700);background:var(--color-pine-50);box-shadow:0 0 0 3px rgba(47,101,76,.12)}
+  .clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* ---------- strict mobile hardening: zero horizontal overflow ---------- */
+  *,*::before,*::after{box-sizing:border-box;max-width:100%}
+  html,body{max-width:100vw;overflow-x:hidden;overflow-x:clip;box-sizing:border-box}
+  img{max-width:100%}
+  /* intentionally wider / scrollable elements opt out of the global clamp */
+  .ticker-track,.overflow-x-auto>*,#flash-row>.pcard{max-width:none}
+  .overflow-x-auto{width:100%;max-width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+  #cat-chips{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+  #flash-row{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .modal{padding:.55rem}
+  @media(min-width:640px){.modal{padding:1rem}}
+  .modal .panel{max-width:95vw;max-height:90vh}
+  .modal .panel,.drawer,#admin-content,#vendor-content{overscroll-behavior:contain}
+  #toast-root{left:.75rem}
+  @media(min-width:640px){#toast-root{left:auto}}
+  .toast{width:100%}
+  @media(min-width:640px){.toast{width:min(22rem,calc(100vw - 2rem))}}
+  #shop-section{scroll-margin-top:4.25rem}
+  @media(max-width:640px){
+    .tbl th,.tbl td{padding-left:.55rem;padding-right:.55rem}
+    .drawer{width:min(26.5rem,100%)}
+  }
+  @media print{*,*::before,*::after{max-width:none}}
+</style>
+</head>
+<body data-portal="store">
+
+<!-- ══════════════════════ ANNOUNCEMENT TICKER ══════════════════════ -->
+<div id="site-ticker" class="store-only bg-pine-950 text-pine-100 text-[11px] font-bold tracking-wide overflow-hidden py-2">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<!-- ══════════════════════ GLOBAL HEADER ══════════════════════ -->
+<header id="site-header" class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-line">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-14 sm:h-16 flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-3 py-1.5 sm:py-0">
+    <a href="#" data-action="go-store" class="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
+      <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-pine-950 text-gold-500 flex items-center justify-center text-base sm:text-lg shadow-md shrink-0"><i class="fa-solid fa-bag-shopping"></i></span>
+      <span class="font-display font-700 text-lg sm:text-xl font-bold tracking-tight text-pine-950 leading-none">Shop<span class="text-gold-600">ora</span><span class="hidden min-[430px]:block text-[9px] font-body font-800 uppercase tracking-[.22em] text-ink-400 mt-0.5" id="logo-tag">Multi-Portal Mart</span></span>
+    </a>
+
+    <div id="search-wrap" class="store-only hidden md:flex flex-1 max-w-xl mx-auto">
+      <div class="relative w-full">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400 text-sm"></i>
+        <input id="search-input" data-input="search" type="text" placeholder="Search headphones, serums, sneakers…" class="inp !pl-10 !rounded-full bg-white">
+        <button data-action="clear-search" class="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 hover:text-flame-500 text-xs" title="Clear"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-end gap-1 sm:gap-2 ml-auto max-w-full min-w-0">
+      <button data-action="toggle-mobile-search" class="store-only md:hidden btn btn-ghost !p-2 sm:!p-2.5" aria-label="Search"><i class="fa-solid fa-magnifying-glass text-base sm:text-lg"></i></button>
+      <button data-action="open-track" class="store-only hidden lg:inline-flex btn btn-ghost !text-[13px]"><i class="fa-solid fa-route text-pine-600"></i>Track Order</button>
+      <button data-action="open-wish" class="store-only relative btn btn-ghost !p-2 sm:!p-2.5" aria-label="Wishlist">
+        <i class="fa-regular fa-heart text-base sm:text-lg"></i>
+        <span id="wish-count" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-pine-800 text-white text-[10px] font-800 flex items-center justify-center">0</span>
+      </button>
+      <button data-action="open-cart" class="store-only relative btn btn-ghost !p-2 sm:!p-2.5" aria-label="Cart">
+        <i class="fa-solid fa-cart-shopping text-base sm:text-lg"></i>
+        <span id="cart-count" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gold-500 text-pine-950 text-[10px] font-800 flex items-center justify-center">0</span>
+      </button>
+
+      <!-- portal switcher -->
+      <div class="relative" id="portal-wrap">
+        <button data-action="toggle-portal-menu" class="btn btn-outline !rounded-full !py-2 !px-2.5 sm:!px-4 !text-[12.5px] shrink-0">
+          <i class="fa-solid fa-layer-group text-gold-600"></i>
+          <span id="portal-label" class="hidden sm:inline">Storefront</span>
+          <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
+        </button>
+        <div id="portal-menu" class="hidden absolute right-0 mt-2 w-64 card shadow-2xl p-1.5 z-50">
+          <p class="px-3 pt-2 pb-1 text-[10px] font-800 uppercase tracking-[.14em] text-ink-400">Switch Portal</p>
+          <button data-action="select-portal" data-portal="store" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-pine-50 text-left transition">
+            <span class="w-8 h-8 rounded-lg bg-pine-100 text-pine-700 flex items-center justify-center"><i class="fa-solid fa-store"></i></span>
+            <span><span class="block text-[13px] font-800">Customer Storefront</span><span class="block text-[11px] text-ink-400 font-600">Public shop &amp; order tracking</span></span>
+          </button>
+          <button data-action="select-portal" data-portal="admin" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-pine-50 text-left transition">
+            <span class="w-8 h-8 rounded-lg bg-gold-100 text-gold-700 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></span>
+            <span><span class="block text-[13px] font-800">Admin Portal</span><span class="block text-[11px] text-ink-400 font-600">Full control panel · login required</span></span>
+          </button>
+          <button data-action="select-portal" data-portal="vendor" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-pine-50 text-left transition">
+            <span class="w-8 h-8 rounded-lg bg-flame-100 text-flame-500 flex items-center justify-center"><i class="fa-solid fa-truck-ramp-box"></i></span>
+            <span><span class="block text-[13px] font-800">Seller / Vendor Hub</span><span class="block text-[11px] text-ink-400 font-600">Sell on Shopora · login or register</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="auth-area" class="flex items-center"></div>
+    </div>
+  </div>
+  <div id="mobile-search" class="store-only hidden md:hidden px-4 pb-3">
+    <input id="search-input-m" data-input="search" type="text" placeholder="Search products…" class="inp">
+  </div>
+</header>
+
+<!-- ══════════════════════ CUSTOMER STOREFRONT ══════════════════════ -->
+<main id="view-store">
+
+  <!-- HERO SLIDER -->
+  <section id="hero" class="relative bg-pine-950 overflow-hidden">
+    <div class="absolute inset-0 hero-dots opacity-60"></div>
+    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full border-[28px] border-pine-800/60"></div>
+    <div class="absolute -left-16 -bottom-32 w-72 h-72 rounded-full border-[22px] border-gold-500/10"></div>
+    <div class="relative max-w-7xl mx-auto overflow-hidden">
+      <div id="hero-track" class="flex transition-transform duration-700 ease-out"></div>
+    </div>
+    <button data-action="slide-prev" class="hidden sm:block absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-gold-500 hover:text-pine-950 text-white border border-white/20 transition z-10" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <button data-action="slide-next" class="hidden sm:block absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-gold-500 hover:text-pine-950 text-white border border-white/20 transition z-10" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10" id="hero-dots"></div>
+  </section>
+
+  <!-- USP STRIP -->
+  <section class="store-only border-b border-line bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-pine-50 text-pine-700 flex items-center justify-center"><i class="fa-solid fa-truck-fast"></i></span><div><p class="text-[13px] font-800">Nationwide Delivery</p><p class="text-[11px] text-ink-400 font-600" id="usp-free">Free over Rs. 3,000</p></div></div>
+      <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center"><i class="fa-solid fa-rotate-left"></i></span><div><p class="text-[13px] font-800">7-Day Returns</p><p class="text-[11px] text-ink-400 font-600">No questions asked</p></div></div>
+      <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-pine-50 text-pine-700 flex items-center justify-center"><i class="fa-solid fa-lock"></i></span><div><p class="text-[13px] font-800">Secure Payments</p><p class="text-[11px] text-ink-400 font-600">COD · Wallet · Bank</p></div></div>
+      <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center"><i class="fa-solid fa-headset"></i></span><div><p class="text-[13px] font-800">24/7 Support</p><p class="text-[11px] text-ink-400 font-600">Always here to help</p></div></div>
+    </div>
+  </section>
+
+  <!-- FLASH SALE -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-2 reveal">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+      <div>
+        <p class="flex items-center gap-2 text-flame-500 text-[11px] font-800 uppercase tracking-[.18em] mb-1"><span class="w-2 h-2 rounded-full bg-flame-500 pulse-dot"></span>Limited-time Flash Sale</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-pine-950">Deals gone in a flash <i class="fa-solid fa-bolt text-gold-500"></i></h2>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-[11px] font-800 uppercase tracking-wider text-ink-400">Ends in</span>
+        <div class="flex gap-1.5" id="flash-timer">
+          <div class="bg-pine-950 text-gold-400 font-display font-bold rounded-lg px-2.5 py-1.5 text-center min-w-[46px]"><span id="ft-h" class="text-lg leading-none block">00</span><span class="text-[9px] text-pine-200 font-body font-700">HRS</span></div>
+          <div class="bg-pine-950 text-gold-400 font-display font-bold rounded-lg px-2.5 py-1.5 text-center min-w-[46px]"><span id="ft-m" class="text-lg leading-none block">00</span><span class="text-[9px] text-pine-200 font-body font-700">MIN</span></div>
+          <div class="bg-pine-950 text-gold-400 font-display font-bold rounded-lg px-2.5 py-1.5 text-center min-w-[46px]"><span id="ft-s" class="text-lg leading-none block">00</span><span class="text-[9px] text-pine-200 font-body font-700">SEC</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="flash-row" class="flex gap-4 overflow-x-auto no-scrollbar pb-3 snap-x"></div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal">
+    <div class="flex items-end justify-between mb-5">
+      <div>
+        <p class="text-[11px] font-800 uppercase tracking-[.18em] text-gold-600 mb-1">Browse the aisles</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-pine-950">Shop by category</h2>
+      </div>
+      <button data-action="set-cat" data-cat="All" class="btn btn-outline btn-sm hidden sm:inline-flex">View all <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+    <div id="category-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </section>
+
+  <!-- FEATURED GRID + FILTERS -->
+  <section id="shop-section" class="bg-white border-y border-line reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <p class="text-[11px] font-800 uppercase tracking-[.18em] text-gold-600 mb-1" id="grid-kicker">Handpicked for you</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-pine-950">Featured Products</h2>
+        </div>
+        <p class="text-[12.5px] font-700 text-ink-400" id="grid-meta"></p>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-5">
+        <!-- filter rail -->
+        <aside class="lg:w-60 shrink-0 space-y-5">
+          <div class="min-w-0">
+            <p class="lbl">Category</p>
+            <div id="cat-chips" class="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar pb-1.5 w-full"></div>
+          </div>
+          <div>
+            <p class="lbl">Max price — <span id="price-label" class="text-pine-700">Rs. 15,000</span></p>
+            <input id="price-max" data-input="price" type="range" min="500" max="15000" step="100" value="15000">
+            <div class="flex justify-between text-[10px] font-700 text-ink-400 mt-1"><span>Rs. 500</span><span>Rs. 15,000</span></div>
+          </div>
+          <div>
+            <p class="lbl">Sort by</p>
+            <select id="sort-select" data-change="sort" class="inp">
+              <option value="featured">Featured</option>
+              <option value="newest">Newest first</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </div>
+          <button data-action="clear-filters" id="clear-filters" class="btn btn-outline btn-sm w-full"><i class="fa-solid fa-filter-circle-xmark"></i>Reset filters</button>
+        </aside>
+        <!-- grid -->
+        <div class="flex-1 min-w-0">
+          <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"></div>
+          <div id="grid-empty" class="hidden text-center py-20">
+            <i class="fa-regular fa-face-frown text-4xl text-ink-400"></i>
+            <p class="font-display font-bold text-lg mt-3">Nothing matches those filters</p>
+            <p class="text-sm text-ink-400 font-600">Try widening the price range or clearing the search.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUPON BAND -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 reveal">
+    <div class="bg-pine-950 rounded-2xl overflow-hidden relative">
+      <div class="absolute inset-0 hero-dots opacity-40"></div>
+      <div class="relative grid md:grid-cols-2 gap-6 items-center p-8 sm:p-12">
+        <div>
+          <p class="chip bg-gold-500 text-pine-950 mb-4"><i class="fa-solid fa-gift"></i>NEW CUSTOMER PERK</p>
+          <h3 class="font-display text-3xl sm:text-4xl font-bold text-cream-50 leading-tight">Your first order deserves <span class="text-gold-400">20% off.</span></h3>
+          <p class="text-pine-200 font-600 mt-3 text-sm max-w-md">Apply the code in your cart before checkout. Works sitewide on every category — no minimum spend.</p>
+        </div>
+        <div class="flex flex-col items-start md:items-end gap-3">
+          <div class="dashed-code rounded-xl px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-center gap-3 w-fit max-w-full">
+            <span class="font-display text-xl sm:text-2xl font-bold tracking-[.14em] sm:tracking-[.18em] text-pine-950 break-all">WELCOME20</span>
+            <button data-action="copy-code" data-code="WELCOME20" class="btn btn-primary btn-sm"><i class="fa-regular fa-copy"></i>Copy</button>
+          </div>
+          <p class="text-[11.5px] text-pine-300 font-600">Also active: FESTIVE10 — 10% off sitewide</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="border-t border-line bg-cream-100 reveal">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12 text-center">
+      <i class="fa-regular fa-envelope-open text-gold-600 text-2xl"></i>
+      <h3 class="font-display text-2xl font-bold mt-3">Get drop alerts &amp; secret deals</h3>
+      <p class="text-sm text-ink-600 font-600 mt-1 mb-5">One short email a week. Flash sales first, fluff never.</p>
+      <form id="form-newsletter" class="flex gap-2 max-w-md mx-auto">
+        <input type="email" id="nl-email" required placeholder="you@example.com" class="inp !rounded-full min-w-0 flex-1">
+        <button class="btn btn-gold !rounded-full shrink-0"><i class="fa-solid fa-paper-plane"></i>Join</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ══════════════════════ ADMIN PORTAL ══════════════════════ -->
+<div id="view-admin" class="hidden">
+  <div class="flex flex-col lg:flex-row lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)]">
+    <div id="admin-backdrop" class="hidden fixed inset-0 bg-black/40 z-40 lg:hidden"></div>
+    <aside id="admin-sidebar" class="fixed z-50 inset-y-0 left-0 w-64 bg-pine-950 -translate-x-full transition-transform duration-300 lg:translate-x-0 lg:static lg:z-auto lg:shrink-0 flex flex-col">
+      <div class="p-5 flex items-center gap-2.5 border-b border-white/10">
+        <span class="w-9 h-9 rounded-xl bg-gold-500 text-pine-950 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></span>
+        <div><p class="font-display font-bold text-white leading-none">Shopora HQ</p><p class="text-[10px] text-pine-300 font-700 uppercase tracking-[.18em] mt-1">Admin Control</p></div>
+        <button data-action="close-admin-sidebar" class="lg:hidden ml-auto text-pine-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="p-3 space-y-1 flex-1 overflow-y-auto nice-scroll">
+        <button data-action="admin-tab" data-tab="dashboard" class="snav w-full active"><i class="fa-solid fa-chart-pie"></i>Analytics Dashboard</button>
+        <button data-action="admin-tab" data-tab="products" class="snav w-full"><i class="fa-solid fa-boxes-stacked"></i>Product Management</button>
+        <button data-action="admin-tab" data-tab="orders" class="snav w-full"><i class="fa-solid fa-cart-shopping"></i>Order Management</button>
+        <button data-action="admin-tab" data-tab="vendors" class="snav w-full"><i class="fa-solid fa-users-gear"></i>Vendors &amp; Approvals</button>
+        <button data-action="admin-tab" data-tab="marketing" class="snav w-full"><i class="fa-solid fa-bullhorn"></i>Marketing &amp; Banners</button>
+        <button data-action="admin-tab" data-tab="settings" class="snav w-full"><i class="fa-solid fa-gear"></i>Settings &amp; Backup</button>
+      </nav>
+      <div class="p-4">
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 mb-3">
+          <p class="text-[11px] font-800 text-pine-300 uppercase tracking-wider flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-pine-300 pulse-dot shrink-0"></span>Permanent Local DB Active</p>
+          <p class="text-[11px] text-pine-200 font-600 mt-1 leading-relaxed">IndexedDB engine with LocalStorage mirror — every change is written instantly and survives refreshes.<br>Last saved: <span id="db-last-saved" class="text-gold-400">—</span></p>
+        </div>
+        <button data-action="go-store" class="snav w-full"><i class="fa-solid fa-arrow-left"></i>Back to Storefront</button>
+      </div>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0 max-w-full overflow-x-hidden bg-cream-100">
+      <header class="bg-white border-b border-line px-4 sm:px-6 h-14 flex items-center gap-3 shrink-0">
+        <button data-action="open-admin-sidebar" class="lg:hidden btn btn-ghost !p-2"><i class="fa-solid fa-bars"></i></button>
+        <h2 id="admin-title" class="font-display font-bold text-base sm:text-lg text-pine-950 truncate min-w-0 flex-1">Analytics Dashboard</h2>
+        <div class="ml-auto flex items-center gap-2">
+          <button data-action="go-store" class="btn btn-outline btn-sm hidden sm:inline-flex"><i class="fa-solid fa-store"></i>View Store</button>
+          <span id="admin-user-chip" class="flex items-center gap-2 pl-2"></span>
+          <button data-action="logout" class="btn btn-ghost btn-sm" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+      </header>
+      <div id="admin-content" class="flex-1 lg:overflow-y-auto nice-scroll p-4 sm:p-6"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ VENDOR PORTAL ══════════════════════ -->
+<div id="view-vendor" class="hidden">
+  <div class="flex flex-col lg:flex-row lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)]">
+    <div id="vendor-backdrop" class="hidden fixed inset-0 bg-black/40 z-40 lg:hidden"></div>
+    <aside id="vendor-sidebar" class="fixed z-50 inset-y-0 left-0 w-64 bg-pine-950 -translate-x-full transition-transform duration-300 lg:translate-x-0 lg:static lg:z-auto lg:shrink-0 flex flex-col">
+      <div class="p-5 flex items-center gap-2.5 border-b border-white/10">
+        <span class="w-9 h-9 rounded-xl bg-flame-500 text-white flex items-center justify-center"><i class="fa-solid fa-truck-ramp-box"></i></span>
+        <div><p class="font-display font-bold text-white leading-none">Vendor Hub</p><p class="text-[10px] text-pine-300 font-700 uppercase tracking-[.18em] mt-1" id="vendor-store-name">Seller Portal</p></div>
+        <button data-action="close-vendor-sidebar" class="lg:hidden ml-auto text-pine-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="p-3 space-y-1 flex-1">
+        <button data-action="vendor-tab" data-tab="vdash" class="snav w-full active"><i class="fa-solid fa-chart-simple"></i>My Dashboard</button>
+        <button data-action="vendor-tab" data-tab="vproducts" class="snav w-full"><i class="fa-solid fa-box-open"></i>My Products</button>
+        <button data-action="vendor-tab" data-tab="vorders" class="snav w-full"><i class="fa-solid fa-clipboard-list"></i>Vendor Orders</button>
+      </nav>
+      <div class="p-4">
+        <button data-action="go-store" class="snav w-full"><i class="fa-solid fa-arrow-left"></i>Back to Storefront</button>
+      </div>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0 max-w-full overflow-x-hidden bg-cream-100">
+      <header class="bg-white border-b border-line px-4 sm:px-6 h-14 flex items-center gap-3 shrink-0">
+        <button data-action="open-vendor-sidebar" class="lg:hidden btn btn-ghost !p-2"><i class="fa-solid fa-bars"></i></button>
+        <h2 id="vendor-title" class="font-display font-bold text-base sm:text-lg text-pine-950 truncate min-w-0 flex-1">My Dashboard</h2>
+        <div class="ml-auto flex items-center gap-2">
+          <span id="vendor-user-chip" class="flex items-center gap-2 pl-2"></span>
+          <button data-action="logout" class="btn btn-ghost btn-sm" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+      </header>
+      <div id="vendor-content" class="flex-1 lg:overflow-y-auto nice-scroll p-4 sm:p-6"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer class="store-only bg-pine-950 text-pine-200 mt-auto">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div>
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-9 h-9 rounded-xl bg-gold-500 text-pine-950 flex items-center justify-center text-lg"><i class="fa-solid fa-bag-shopping"></i></span>
+        <span class="font-display font-bold text-xl text-white">Shop<span class="text-gold-400">ora</span></span>
+      </div>
+      <p class="text-[13px] font-600 leading-relaxed text-pine-300">One storefront, one admin HQ, one vendor hub — every record persists permanently in your browser's IndexedDB, mirrored to LocalStorage.</p>
+      <div class="flex gap-2 mt-4">
+        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gold-500 hover:text-pine-950 flex items-center justify-center transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gold-500 hover:text-pine-950 flex items-center justify-center transition" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gold-500 hover:text-pine-950 flex items-center justify-center transition" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gold-500 hover:text-pine-950 flex items-center justify-center transition" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <p class="font-display font-bold text-white mb-3">Shop</p>
+      <ul class="space-y-2 text-[13px] font-600" id="foot-cats"></ul>
+    </div>
+    <div>
+      <p class="font-display font-bold text-white mb-3">Customer Care</p>
+      <ul class="space-y-2 text-[13px] font-600">
+        <li><button data-action="open-track" class="hover:text-gold-400 transition">Track your order</button></li>
+        <li><button data-action="open-cart" class="hover:text-gold-400 transition">View cart</button></li>
+        <li><button data-action="open-auth" data-portal="vendor" class="hover:text-gold-400 transition">Become a seller</button></li>
+        <li><button data-action="demo-link" class="hover:text-gold-400 transition">Returns &amp; refunds</button></li>
+        <li><button data-action="demo-link" class="hover:text-gold-400 transition">Shipping policy</button></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-display font-bold text-white mb-3">Get in touch</p>
+      <ul class="space-y-2.5 text-[13px] font-600">
+        <li class="flex gap-2.5"><i class="fa-solid fa-location-dot text-gold-500 mt-0.5"></i>Shopora HQ, 12-C Commercial Lane, Gulberg III, Lahore</li>
+        <li class="flex gap-2.5"><i class="fa-solid fa-phone text-gold-500 mt-0.5"></i>+92 300 1234567</li>
+        <li class="flex gap-2.5"><i class="fa-regular fa-envelope text-gold-500 mt-0.5"></i><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bddedccfd8fdced5d2cdd2cfdc93d9d8d0d2">[email&#160;protected]</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-[12px] font-600 text-pine-300">© <span id="year"></span> Shopora Demo Commerce. Crafted as a single-file portfolio build.</p>
+      <div class="flex items-center gap-3 text-lg text-pine-300">
+        <i class="fa-brands fa-cc-visa"></i><i class="fa-brands fa-cc-mastercard"></i><i class="fa-solid fa-money-bill-wave"></i><i class="fa-solid fa-building-columns"></i><i class="fa-solid fa-mobile-screen-button"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════ AUTH MODAL ══════════════════════ -->
+<div id="modal-auth" class="modal">
+  <div class="backdrop" data-action="close-modal" data-target="modal-auth"></div>
+  <div class="panel card w-full max-w-md shadow-2xl overflow-hidden">
+    <div class="bg-pine-950 px-6 py-5 relative overflow-hidden">
+      <div class="absolute inset-0 hero-dots opacity-40"></div>
+      <div class="relative flex items-start justify-between">
+        <div>
+          <p class="text-[10px] font-800 uppercase tracking-[.2em] text-gold-400" id="auth-portal-kicker">Secure Portal</p>
+          <h3 class="font-display text-xl font-bold text-white mt-1" id="auth-portal-title">Sign in to continue</h3>
+        </div>
+        <button data-action="close-modal" data-target="modal-auth" class="text-pine-300 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+    <div class="px-6 pt-5">
+      <div class="flex bg-cream-100 rounded-lg p-1 gap-1">
+        <button data-action="auth-tab" data-tab="login" id="auth-tab-login" class="flex-1 py-2 rounded-md text-[13px] font-800 bg-white shadow-sm text-pine-900">Sign In</button>
+        <button data-action="auth-tab" data-tab="register" id="auth-tab-register" class="flex-1 py-2 rounded-md text-[13px] font-800 text-ink-400">Vendor Registration</button>
+      </div>
+    </div>
+    <!-- login -->
+    <form id="form-login" class="px-6 py-5 space-y-4">
+      <p class="text-[12px] font-700 text-ink-600 bg-cream-100 border border-line rounded-lg px-3 py-2.5" id="auth-portal-note"></p>
+      <div><label class="lbl">Email address</label><input id="login-email" type="email" class="inp" placeholder="you@portal.com" required></div>
+      <div><label class="lbl">Password</label><input id="login-pass" type="password" class="inp" placeholder="••••••••" required></div>
+      <p id="login-error" class="hidden text-[12px] font-700 text-flame-500"></p>
+      <button class="btn btn-primary w-full"><i class="fa-solid fa-right-to-bracket"></i>Sign In</button>
+      <div class="rounded-lg border border-dashed border-gold-500 bg-gold-100/60 px-3 py-2.5 text-[11.5px] font-700 text-ink-600 space-y-1">
+        <p class="uppercase tracking-wider text-[10px] text-gold-700 font-800">Demo credentials</p>
+        <p><i class="fa-solid fa-shield-halved text-pine-600 mr-1.5"></i>Admin — <b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a7c6c3cacec9e7d4d3c8d5c289c4c8ca">[email&#160;protected]</a></b> / <b>admin123</b></p>
+        <p><i class="fa-solid fa-truck-ramp-box text-flame-500 mr-1.5"></i>Vendor — <b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f086959e949f82b083849f8295de939f9d">[email&#160;protected]</a></b> / <b>vendor123</b></p>
+      </div>
+    </form>
+    <!-- register -->
+    <form id="form-register" class="px-6 py-5 space-y-4 hidden">
+      <p class="text-[12px] font-700 text-ink-600 bg-cream-100 border border-line rounded-lg px-3 py-2.5"><i class="fa-solid fa-circle-info text-pine-600 mr-1.5"></i>New seller accounts start as <b>Pending</b> until the admin approves them.</p>
+      <div><label class="lbl">Store / brand name</label><input id="reg-store" class="inp" placeholder="e.g. GlowCraft Beauty" required></div>
+      <div><label class="lbl">Owner name</label><input id="reg-name" class="inp" placeholder="Your full name" required></div>
+      <div><label class="lbl">Email address</label><input id="reg-email" type="email" class="inp" placeholder="you@store.com" required></div>
+      <div><label class="lbl">Password</label><input id="reg-pass" type="password" class="inp" placeholder="Min 6 characters" minlength="6" required></div>
+      <button class="btn btn-gold w-full"><i class="fa-solid fa-user-plus"></i>Submit Registration</button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════ PRODUCT DETAIL MODAL ══════════════════════ -->
+<div id="modal-product" class="modal">
+  <div class="backdrop" data-action="close-modal" data-target="modal-product"></div>
+  <div class="panel card w-full max-w-4xl shadow-2xl overflow-hidden" id="pm-body"></div>
+</div>
+
+<!-- ══════════════════════ CART DRAWER ══════════════════════ -->
+<div id="drawer-cart-backdrop" class="drawer-backdrop" data-action="close-drawer" data-target="drawer-cart"></div>
+<aside id="drawer-cart" class="drawer">
+  <div class="px-5 py-4 border-b border-line flex items-center justify-between bg-pine-950 text-white shrink-0">
+    <h3 class="font-display font-bold text-lg"><i class="fa-solid fa-cart-shopping text-gold-400 mr-2"></i>Your Cart <span id="cart-items-count" class="text-pine-300 text-sm font-body font-700"></span></h3>
+    <button data-action="close-drawer" data-target="drawer-cart" class="text-pine-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto nice-scroll px-5 py-4 space-y-4"></div>
+  <div class="border-t border-line px-5 py-4 bg-cream-50 shrink-0 space-y-3">
+    <div class="flex gap-2" id="coupon-row">
+      <input id="coupon-input" class="inp uppercase placeholder:normal-case min-w-0 flex-1" placeholder="Coupon code (try WELCOME20)">
+      <button data-action="apply-coupon" class="btn btn-outline shrink-0">Apply</button>
+    </div>
+    <div id="coupon-chip" class="hidden"></div>
+    <div class="space-y-1.5 text-[13.5px] font-700">
+      <div class="flex justify-between text-ink-600"><span>Subtotal</span><span id="cart-subtotal">—</span></div>
+      <div class="flex justify-between text-pine-700 hidden" id="cart-discount-row"><span>Coupon discount</span><span id="cart-discount">—</span></div>
+      <div class="flex justify-between text-ink-600"><span>Delivery</span><span id="cart-delivery">—</span></div>
+      <div class="divider my-2"></div>
+      <div class="flex justify-between font-display text-lg font-bold text-pine-950"><span>Grand Total</span><span id="cart-total">—</span></div>
+    </div>
+    <button data-action="open-checkout" id="checkout-btn" class="btn btn-gold w-full !py-3"><i class="fa-solid fa-lock"></i>Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- ══════════════════════ WISHLIST DRAWER ══════════════════════ -->
+<div id="drawer-wish-backdrop" class="drawer-backdrop" data-action="close-drawer" data-target="drawer-wish"></div>
+<aside id="drawer-wish" class="drawer">
+  <div class="px-5 py-4 border-b border-line flex items-center justify-between bg-pine-950 text-white shrink-0">
+    <h3 class="font-display font-bold text-lg"><i class="fa-regular fa-heart text-gold-400 mr-2"></i>Wishlist</h3>
+    <button data-action="close-drawer" data-target="drawer-wish" class="text-pine-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+  </div>
+  <div id="wish-items" class="flex-1 overflow-y-auto nice-scroll px-5 py-4 space-y-4"></div>
+</aside>
+
+<!-- ══════════════════════ CHECKOUT MODAL ══════════════════════ -->
+<div id="modal-checkout" class="modal">
+  <div class="backdrop" data-action="close-modal" data-target="modal-checkout"></div>
+  <div class="panel card w-full max-w-3xl shadow-2xl overflow-hidden">
+    <div id="checkout-pane">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-cream-100">
+        <h3 class="font-display font-bold text-lg text-pine-950"><i class="fa-solid fa-lock text-pine-600 mr-2"></i>Secure Checkout</h3>
+        <button data-action="close-modal" data-target="modal-checkout" class="text-ink-400 hover:text-flame-500"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="form-checkout" class="grid md:grid-cols-5 gap-0">
+        <div class="md:col-span-3 p-6 space-y-4">
+          <p class="lbl !mb-1">Delivery details</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="lbl">Full name</label><input id="co-name" class="inp" placeholder="e.g. Bilal Ahmed" required></div>
+            <div><label class="lbl">Phone (tracking ID)</label><input id="co-phone" class="inp" placeholder="03XX-XXXXXXX" required></div>
+          </div>
+          <div><label class="lbl">City</label>
+            <select id="co-city" class="inp" required>
+              <option value="">Select city…</option>
+              <option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option><option>Peshawar</option><option>Quetta</option><option>Hyderabad</option><option>Other</option>
+            </select>
+          </div>
+          <div><label class="lbl">Full address</label><textarea id="co-address" class="inp" rows="2" placeholder="House, street, area…" required></textarea></div>
+          <p class="lbl !mb-2 pt-1">Payment method</p>
+          <div class="grid sm:grid-cols-3 gap-2.5">
+            <label class="pay-opt"><input type="radio" name="payment" value="cod" checked><span class="pay-box p-3 flex flex-col items-center gap-1.5 text-center h-full"><i class="fa-solid fa-money-bill-wave text-pine-700 text-xl"></i><span class="text-[12px] font-800">Cash on Delivery</span><span class="text-[10px] text-ink-400 font-600">Pay at your door</span></span></label>
+            <label class="pay-opt"><input type="radio" name="payment" value="wallet"><span class="pay-box p-3 flex flex-col items-center gap-1.5 text-center h-full"><i class="fa-solid fa-mobile-screen-button text-gold-600 text-xl"></i><span class="text-[12px] font-800">JazzCash / EasyPaisa</span><span class="text-[10px] text-ink-400 font-600">Mobile wallet</span></span></label>
+            <label class="pay-opt"><input type="radio" name="payment" value="bank"><span class="pay-box p-3 flex flex-col items-center gap-1.5 text-center h-full"><i class="fa-solid fa-building-columns text-flame-500 text-xl"></i><span class="text-[12px] font-800">Bank Transfer</span><span class="text-[10px] text-ink-400 font-600">IBAN shared after order</span></span></label>
+          </div>
+        </div>
+        <div class="md:col-span-2 bg-cream-100 border-t md:border-t-0 md:border-l border-line p-5 sm:p-6">
+          <p class="lbl">Order summary</p>
+          <div id="checkout-summary" class="space-y-2.5 mb-4"></div>
+          <button class="btn btn-primary w-full !py-3"><i class="fa-solid fa-check-double"></i>Place Order</button>
+          <p class="text-[10.5px] text-ink-400 font-600 mt-3 text-center">Demo checkout — no real payment is processed.</p>
+        </div>
+      </form>
+    </div>
+    <div id="checkout-success" class="hidden p-6 sm:p-10 text-center">
+      <div class="pop-check w-20 h-20 rounded-full bg-pine-700 text-white flex items-center justify-center text-3xl mx-auto shadow-xl"><i class="fa-solid fa-check"></i></div>
+      <h3 class="font-display text-2xl font-bold mt-5 text-pine-950">Order placed successfully!</h3>
+      <p class="text-sm text-ink-600 font-600 mt-1.5">Save your Order ID — you'll need it (or your phone number) to track delivery.</p>
+      <div class="dashed-code rounded-xl px-4 sm:px-6 py-3 sm:py-4 inline-flex flex-wrap items-center justify-center gap-3 mt-6 max-w-full">
+        <span class="font-display text-xl sm:text-2xl font-bold tracking-[.1em] sm:tracking-[.14em] text-pine-950" id="success-order-id">ORD-0000</span>
+        <button data-action="copy-success-id" class="btn btn-primary btn-sm"><i class="fa-regular fa-copy"></i>Copy</button>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 mt-7">
+        <button data-action="track-success-order" class="btn btn-primary"><i class="fa-solid fa-route"></i>Track This Order</button>
+        <button data-action="close-modal" data-target="modal-checkout" class="btn btn-outline"><i class="fa-solid fa-bag-shopping"></i>Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ TRACK ORDER MODAL ══════════════════════ -->
+<div id="modal-track" class="modal">
+  <div class="backdrop" data-action="close-modal" data-target="modal-track"></div>
+  <div class="panel card w-full max-w-2xl shadow-2xl overflow-hidden">
+    <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-pine-950 text-white">
+      <h3 class="font-display font-bold text-lg"><i class="fa-solid fa-route text-gold-400 mr-2"></i>Track Your Order</h3>
+      <button data-action="close-modal" data-target="modal-track" class="text-pine-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+    <div class="p-6">
+      <form id="form-track" class="flex gap-2">
+        <input id="track-input" class="inp min-w-0 flex-1" placeholder="Order ID (e.g. ORD-7208) or your phone number">
+        <button class="btn btn-primary shrink-0"><i class="fa-solid fa-magnifying-glass-location"></i>Track</button>
+      </form>
+      <div id="track-result" class="mt-6"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ PRODUCT FORM MODAL (admin + vendor) ══════════════════════ -->
+<div id="modal-product-form" class="modal">
+  <div class="backdrop" data-action="close-modal" data-target="modal-product-form"></div>
+  <div class="panel card w-full max-w-2xl shadow-2xl overflow-hidden">
+    <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-cream-100">
+      <h3 class="font-display font-bold text-lg text-pine-950" id="pf-heading"><i class="fa-solid fa-box-open text-pine-600 mr-2"></i>Add Product</h3>
+      <button data-action="close-modal" data-target="modal-product-form" class="text-ink-400 hover:text-flame-500"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+    <form id="form-product" class="p-6 grid sm:grid-cols-2 gap-4">
+      <input type="hidden" id="pf-id">
+      <div class="sm:col-span-2"><label class="lbl">Product title</label><input id="pf-title" class="inp" placeholder="e.g. AeroBeat ANC Wireless Headphones" required></div>
+      <div><label class="lbl">Category</label>
+        <select id="pf-cat" class="inp"><option>Electronics</option><option>Fashion</option><option>Cosmetics</option><option>Home &amp; Living</option></select>
+      </div>
+      <div id="pf-vendor-wrap"><label class="lbl">Sold by (vendor)</label><select id="pf-vendor" class="inp"></select></div>
+      <div><label class="lbl">Regular price</label><input id="pf-price" type="number" min="1" class="inp" placeholder="4999" required></div>
+      <div><label class="lbl">Discount price <span class="normal-case font-600 text-ink-400">(optional)</span></label><input id="pf-discount" type="number" min="0" class="inp" placeholder="3999"></div>
+      <div><label class="lbl">Stock quantity</label><input id="pf-stock" type="number" min="0" class="inp" placeholder="25" required></div>
+      <div class="flex items-end pb-1"><label class="flex items-center gap-2.5 text-[13px] font-800 cursor-pointer"><input type="checkbox" id="pf-flash"><i class="fa-solid fa-bolt text-flame-500"></i>Include in Flash Sale</label></div>
+      <div class="sm:col-span-2"><label class="lbl">Image URL</label><input id="pf-image-url" class="inp" placeholder="https://… or upload below"></div>
+      <div class="sm:col-span-2"><label class="lbl">Or upload image (saved as Base64)</label><input id="pf-image-file" type="file" accept="image/*" class="inp !py-2 file:mr-3 file:rounded-md file:border-0 file:bg-pine-800 file:text-white file:px-3 file:py-1.5 file:text-[12px] file:font-700"></div>
+      <div class="sm:col-span-2 flex items-center gap-3"><img id="pf-preview" class="w-16 h-16 rounded-lg object-cover border border-line bg-cream-100" alt="preview"><p class="text-[11.5px] text-ink-400 font-600">Live preview of the product image.</p></div>
+      <div class="sm:col-span-2"><label class="lbl">Description</label><textarea id="pf-desc" class="inp" rows="2" placeholder="Short, persuasive product copy…"></textarea></div>
+      <div class="sm:col-span-2 flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-1">
+        <button type="button" data-action="close-modal" data-target="modal-product-form" class="btn btn-ghost w-full sm:w-auto">Cancel</button>
+        <button class="btn btn-primary w-full sm:w-auto"><i class="fa-solid fa-floppy-disk"></i><span id="pf-save-label">Save Product</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════ COUPON FORM MODAL ══════════════════════ -->
+<div id="modal-coupon-form" class="modal">
+  <div class="backdrop" data-action="close-modal" data-target="modal-coupon-form"></div>
+  <div class="panel card w-full max-w-sm shadow-2xl overflow-hidden">
+    <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-cream-100">
+      <h3 class="font-display font-bold text-pine-950"><i class="fa-solid fa-ticket text-pine-600 mr-2"></i><span id="cp-heading">New Coupon</span></h3>
+      <button data-action="close-modal" data-target="modal-coupon-form" class="text-ink-400 hover:text-flame-500"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="form-coupon" class="p-6 space-y-4">
+      <input type="hidden" id="cp-id">
+      <div><label class="lbl">Coupon code</label><input id="cp-code" class="inp uppercase" placeholder="SUMMER15" required></div>
+      <div><label class="lbl">Discount percent (%)</label><input id="cp-percent" type="number" min="1" max="90" class="inp" placeholder="15" required></div>
+      <div><label class="lbl">Expires on</label><input id="cp-expiry" type="date" class="inp" required></div>
+      <button class="btn btn-primary w-full"><i class="fa-solid fa-floppy-disk"></i>Save Coupon</button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════ BANNER FORM MODAL ══════════════════════ -->
+<div id="modal-banner-form" class="modal">
+  <div class="backdrop" data-action="close-modal" data-target="modal-banner-form"></div>
+  <div class="panel card w-full max-w-lg shadow-2xl overflow-hidden">
+    <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-cream-100">
+      <h3 class="font-display font-bold text-pine-950"><i class="fa-solid fa-image text-pine-600 mr-2"></i><span id="bn-heading">Edit Hero Banner</span></h3>
+      <button data-action="close-modal" data-target="modal-banner-form" class="text-ink-400 hover:text-flame-500"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="form-banner" class="p-6 space-y-4">
+      <input type="hidden" id="bn-id">
+      <div><label class="lbl">Kicker (small label)</label><input id="bn-kicker" class="inp" placeholder="e.g. Mega Season Sale"></div>
+      <div><label class="lbl">Banner title</label><input id="bn-title" class="inp" placeholder="Up to 40% off everything" required></div>
+      <div><label class="lbl">Subtitle</label><textarea id="bn-sub" class="inp" rows="2" placeholder="Supporting line…"></textarea></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="lbl">CTA label</label><input id="bn-cta" class="inp" placeholder="Shop the sale"></div>
+        <div><label class="lbl">Image URL</label><input id="bn-img" class="inp" placeholder="https://…"></div>
+      </div>
+      <div class="flex items-center gap-3"><img id="bn-preview" class="w-20 h-14 rounded-lg object-cover border border-line bg-cream-100" alt="preview"><p class="text-[11.5px] text-ink-400 font-600">Banner image preview — updates live on the storefront hero slider.</p></div>
+      <button class="btn btn-primary w-full"><i class="fa-solid fa-floppy-disk"></i>Save Banner</button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════ CONFIRM MODAL ══════════════════════ -->
+<div id="modal-confirm" class="modal">
+  <div class="backdrop" data-action="close-modal" data-target="modal-confirm"></div>
+  <div class="panel card w-full max-w-sm shadow-2xl p-6 text-center">
+    <div class="w-14 h-14 rounded-full bg-flame-100 text-flame-500 flex items-center justify-center text-xl mx-auto"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <h3 class="font-display font-bold text-lg mt-4" id="confirm-title">Are you sure?</h3>
+    <p class="text-sm text-ink-600 font-600 mt-1.5" id="confirm-msg"></p>
+    <div class="flex gap-2.5 mt-6">
+      <button data-action="close-modal" data-target="modal-confirm" class="btn btn-outline flex-1">Cancel</button>
+      <button data-action="confirm-yes" class="btn btn-danger flex-1">Yes, do it</button>
+    </div>
+  </div>
+</div>
+
+<!-- toasts -->
+<div id="toast-root" class="fixed top-20 right-4 z-[100] space-y-2.5"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   SHOPORA — Multi-Portal Commerce (single-file demo)
+   Data layer: LocalStorage · Charts: Chart.js · UI: Tailwind v4
+   ═══════════════════════════════════════════════════════════════════ */
+'use strict';
+/* ---------- tiny dom helpers ---------- */
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- constants ---------- */
+const LS_DB='shopora_db_v1', LS_CART='shopora_cart_v1', LS_WISH='shopora_wish_v1', LS_SESS='shopora_session_v1', LS_COUPON='shopora_coupon_v1';
+const CATS=[
+  {id:'cat-1', name:'Electronics', icon:'fa-microchip', img:'https://images.pexels.com/photos/25450654/pexels-photo-25450654.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'},
+  {id:'cat-2', name:'Fashion', icon:'fa-shirt', img:'https://images.pexels.com/photos/39525839/pexels-photo-39525839.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'},
+  {id:'cat-3', name:'Cosmetics', icon:'fa-spa', img:'https://images.pexels.com/photos/4841286/pexels-photo-4841286.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'},
+  {id:'cat-4', name:'Home & Living', icon:'fa-couch', img:'https://images.pexels.com/photos/34526806/pexels-photo-34526806.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'}
+];
+function defaultAdmin(){return {id:'u-admin',name:'Areeba Khan',email:'admin@store.com',pass:'admin123',role:'admin'};}
+const FLOW=['Pending','Confirmed','Packed','Shipped','Delivered'];
+const FLOW_ICONS=['fa-clock','fa-circle-check','fa-box','fa-truck-fast','fa-house-chimney'];
+const PAY_LABEL={cod:'Cash on Delivery', wallet:'JazzCash / EasyPaisa', bank:'Bank Transfer'};
+const FALLBACK_IMG='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#ECE9DF"/><g fill="#B9B4A4"><rect x="220" y="210" width="160" height="130" rx="14"/><path d="M250 210v-22a50 30 0 0 1 100 0v22" fill="none" stroke="#B9B4A4" stroke-width="14"/></g><text x="300" y="400" font-family="sans-serif" font-size="26" fill="#8B8676" text-anchor="middle">No image</text></svg>');
+const IMG={
+ hp1:'https://images.pexels.com/photos/14935011/pexels-photo-14935011.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ hp2:'https://images.pexels.com/photos/15487609/pexels-photo-15487609.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ wt1:'https://images.pexels.com/photos/15951301/pexels-photo-15951301.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ wt2:'https://images.pexels.com/photos/25450654/pexels-photo-25450654.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ sp1:'https://images.pexels.com/photos/12021852/pexels-photo-12021852.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ sp2:'https://images.pexels.com/photos/14017595/pexels-photo-14017595.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ eb1:'https://images.pexels.com/photos/33936400/pexels-photo-33936400.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ sn1:'https://images.pexels.com/photos/8979071/pexels-photo-8979071.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ sn2:'https://images.pexels.com/photos/39525839/pexels-photo-39525839.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ sn3:'https://images.pexels.com/photos/1456733/pexels-photo-1456733.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ dj1:'https://images.pexels.com/photos/5534276/pexels-photo-5534276.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ dj2:'https://images.pexels.com/photos/6023106/pexels-photo-6023106.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ bp1:'https://images.pexels.com/photos/1687116/pexels-photo-1687116.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ sg1:'https://images.pexels.com/photos/6023108/pexels-photo-6023108.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ sr1:'https://images.pexels.com/photos/4841379/pexels-photo-4841379.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ sr2:'https://images.pexels.com/photos/4841286/pexels-photo-4841286.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ sk1:'https://images.pexels.com/photos/4841339/pexels-photo-4841339.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ lk1:'https://images.pexels.com/photos/4938508/pexels-photo-4938508.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ pf1:'https://images.pexels.com/photos/8981521/pexels-photo-8981521.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ pf2:'https://images.pexels.com/photos/20769709/pexels-photo-20769709.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ gd1:'https://images.pexels.com/photos/21546974/pexels-photo-21546974.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ cr1:'https://images.pexels.com/photos/10514764/pexels-photo-10514764.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ hm1:'https://images.pexels.com/photos/6952339/pexels-photo-6952339.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ hm2:'https://images.pexels.com/photos/34526806/pexels-photo-34526806.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ lm1:'https://images.pexels.com/photos/8423373/pexels-photo-8423373.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ vs1:'https://images.pexels.com/photos/14651818/pexels-photo-14651818.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ vs2:'https://images.pexels.com/photos/4819822/pexels-photo-4819822.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ heroA:'https://images.pexels.com/photos/6994318/pexels-photo-6994318.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+ heroB:'https://images.pexels.com/photos/14935011/pexels-photo-14935011.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+ heroC:'https://images.pexels.com/photos/11648786/pexels-photo-11648786.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'
+};
+
+/* ---------- demo seed ---------- */
+const DAY=864e5;
+function seedDB(){
+  const now=Date.now();
+  const vendors=[
+    {id:'v-tec', store:'TechNova Supply', owner:'Danish Ali', email:'vendor@store.com', pass:'vendor123', status:'approved', commission:10, joined:now-120*DAY},
+    {id:'v-sty', store:'StyleLoft Studio', owner:'Maha Qureshi', email:'style@store.com', pass:'style123', status:'approved', commission:12, joined:now-80*DAY},
+    {id:'v-glo', store:'GlowCraft Beauty', owner:'Hira Aslam', email:'glow@store.com', pass:'glow123', status:'pending', commission:12, joined:now-2*DAY}
+  ];
+  const P=(id,title,category,price,disc,stock,img,alts,rating,rc,vendorId,flash,desc,sizes,colors,sold,days)=>({
+    id,title,category,price,discountPrice:disc||0,stock,images:[img,...(alts||[])],description:desc||'',rating,ratingCount:rc,vendorId,flashSale:!!flash,
+    sizes:sizes||null,colors:colors||null,sold:sold||0,createdAt:now-days*DAY,status:'active'
+  });
+  const products=[
+    P('P1','AeroBeat ANC Wireless Headphones','Electronics',12999,9499,18,IMG.hp1,[IMG.hp2],4.8,214,'v-tec',1,'40-hour battery, hybrid active noise cancellation and plush memory-foam earcups for all-day listening.',['One Size'],['#17251F','#4A5A52'],132,46),
+    P('P2','PulseFit S2 Smart Watch','Electronics',8999,6999,25,IMG.wt1,[IMG.wt2],4.6,168,'v-tec',1,'AMOLED display, SpO2 + heart-rate tracking, 10-day battery and 100+ sport modes.',['42mm','46mm'],['#17251F','#B57318'],96,40),
+    P('P3','BoomGo Mini Bluetooth Speaker','Electronics',4599,0,40,IMG.sp1,[IMG.sp2],4.4,92,'v-tec',0,'Pocket-sized 12W speaker with punchy bass, IPX6 splash proofing and 14-hour playtime.',null,['#C74624','#26523E'],61,33),
+    P('P4','AeroPods Pro Wireless Earbuds','Electronics',6499,4999,4,IMG.eb1,null,4.7,301,'v-tec',1,' ENC clear-call earbuds with wireless charging case and low-latency game mode.',['One Size'],['#FBFAF6','#17251F'],208,25),
+    P('P5',"RetroRun '87 Sneakers",'Fashion',7499,5999,22,IMG.sn1,[IMG.sn2],4.9,412,'v-sty',1,'Iconic 87 silhouette rebuilt with a cloud-foam midsole and breathable knit upper.',['UK 7','UK 8','UK 9','UK 10'],['#E4572E','#FBFAF6'],187,38),
+    P('P6','CourtPro Grey Runners','Fashion',5299,0,14,IMG.sn3,null,4.3,57,'v-sty',0,'Featherlight daily trainers with a grippy rubber outsole and reflective heel strip.',['UK 7','UK 8','UK 9','UK 10'],['#7C8A82'],44,20),
+    P('P7','Urban Oversized Denim Jacket','Fashion',5899,4899,30,IMG.dj1,[IMG.dj2],4.5,120,'v-sty',0,'Washed indigo denim with a relaxed oversized cut — the layer that goes with everything.',['S','M','L','XL'],['#2F654C','#17251F'],73,30),
+    P('P8','Voyager Lion-Emblem Backpack','Fashion',3499,0,35,IMG.bp1,null,4.2,44,'v-sty',0,'28L water-repellent backpack with padded 15.6" laptop sleeve and hidden anti-theft pocket.',['One Size'],['#17251F'],38,22),
+    P('P9','Café Aviator Sunglasses','Fashion',2299,1799,50,IMG.sg1,null,4.4,76,'v-sty',0,'UV400 polarized lenses in a featherweight gold-tone frame. Includes hard case.',['One Size'],['#B57318'],52,15),
+    P('P10','HydraGlow Serum Duo','Cosmetics',3199,2599,28,IMG.sr1,[IMG.sr2],4.8,233,'admin',1,'Vitamin-C + hyaluronic acid duo for visibly brighter, plumper skin in 14 days.',['30ml','50ml'],null,141,28),
+    P('P11','PureBamboo Skincare Set','Cosmetics',4299,0,16,IMG.sk1,null,4.6,98,'admin',0,'Cleanser, toner and moisturiser in refillable bamboo-lid jars. Vegan & fragrance-free.',null,null,57,18),
+    P('P12','Rouge Luxe Matte Lipstick','Cosmetics',1899,1499,3,IMG.lk1,null,4.5,187,'admin',0,'One-swipe velvet matte that stays put for 8 hours. Enriched with shea butter.',['One Size'],['#C74624','#B57318'],164,12),
+    P('P13','Aura Noir EDP 100ml','Cosmetics',4799,0,20,IMG.pf1,[IMG.pf2],4.7,141,'admin',0,'Amber-oud eau de parfum with notes of saffron, black plum and smoked vanilla.',['50ml','100ml'],null,88,26),
+    P('P14','Bloom Gift Duo (EDP + Lipstick)','Cosmetics',6999,5999,12,IMG.gd1,null,4.9,64,'admin',0,'A ready-to-gift pairing of floral eau de parfum and rosewood lipstick in a keepsake box.',null,null,35,10),
+    P('P15','Dermaglow Cream Duo','Cosmetics',2799,2299,26,IMG.cr1,null,4.3,71,'admin',1,'Day brightening + night sulphur-repair creams for an even, glass-skin finish.',['One Size'],null,49,8),
+    P('P16','Terra Vase & Lamp Set','Home & Living',5499,4599,9,IMG.hm1,[IMG.hm2],4.6,58,'admin',1,'Hand-thrown ceramic vase trio paired with a warm-glow minimalist lamp.',null,null,27,14),
+    P('P17','Lumen Floral Table Lamp','Home & Living',3299,0,21,IMG.lm1,null,4.4,39,'admin',0,'Hand-painted floral shade over a solid wood base — cozy light for bedside or desk.',null,null,19,9),
+    P('P18','Cotton Stem Vase Still','Home & Living',2199,1899,33,IMG.vs1,[IMG.vs2],4.5,47,'admin',0,'Minimal stoneware vase with dried cotton stems — instant shelf styling.',null,null,31,6)
+  ];
+  const coupons=[
+    {id:'c1',code:'WELCOME20',percent:20,expiry:iso(now+30*DAY),active:true},
+    {id:'c2',code:'FESTIVE10',percent:10,expiry:iso(now+14*DAY),active:true},
+    {id:'c3',code:'EID25',percent:25,expiry:iso(now-3*DAY),active:true}
+  ];
+  const banners=[
+    {id:'b1',kicker:'Mega Season Sale',title:'Everything you love, up to 40% off',sub:'Fashion, tech & beauty from trusted vendors — delivered to your door in 2–4 days.',cta:'Shop the sale',img:IMG.heroA,active:true},
+    {id:'b2',kicker:'Audio Week',title:'Sound that moves with you',sub:'ANC headphones, earbuds & speakers — flat discounts this week only.',cta:'Explore audio',img:IMG.heroB,active:true},
+    {id:'b3',kicker:'Beauty Fest',title:'Glow season starts here',sub:'Serums, scent & skincare sets with free delivery on larger baskets.',cta:'Shop beauty',img:IMG.heroC,active:true}
+  ];
+  const db={
+    settings:{storeName:'Shopora',currency:'Rs.',deliveryFee:199,freeShipOver:3000},
+    users:[defaultAdmin()],
+    vendors,products,coupons,banners,orders:[],
+    categories:JSON.parse(JSON.stringify(CATS))
+  };
+  /* sample orders across the past months so charts & tracking feel alive */
+  const mk=(id,daysAgo,status,customer,payment,itemDefs,couponCode)=>{
+    const items=itemDefs.map(([pid,qty])=>{const p=products.find(x=>x.id===pid);return {pid,title:p.title,price:effPrice(p),qty,image:p.images[0],vendorId:p.vendorId,category:p.category};});
+    const sub=items.reduce((a,i)=>a+i.price*i.qty,0);
+    const cp=coupons.find(c=>c.code===couponCode);
+    const disc=cp?Math.round(sub*cp.percent/100):0;
+    const del=(sub-disc)>=3000?0:199;
+    const created=now-daysAgo*DAY;
+    const idx=status==='Cancelled'?0:FLOW.indexOf(status);
+    const history=[];
+    for(let i=0;i<=idx;i++) history.push({status:FLOW[i],at:created+i*DAY});
+    if(status==='Cancelled') history.push({status:'Cancelled',at:created+DAY});
+    const o={id,items,customer,payment,subtotal:sub,discount:disc,couponCode:couponCode||'',delivery:del,total:sub-disc+del,status,history,readyFlags:{},createdAt:created};
+    if(status==='Shipped'||status==='Delivered'){ items.forEach(i=>o.readyFlags[i.vendorId]=true); }
+    return o;
+  };
+  db.orders=[
+    mk('ORD-7208',1,'Pending',{name:'Bilal Ahmed',phone:'0301-2345678',city:'Karachi',address:'Flat 4B, Sea Breeze Apartments, Clifton Block 5'},'cod',[['P1',1],['P3',1]],''),
+    mk('ORD-6034',3,'Confirmed',{name:'Ayesha Siddiqui',phone:'0333-8765432',city:'Lahore',address:'House 21, Street 9, DHA Phase 6'},'wallet',[['P10',2]],'WELCOME20'),
+    mk('ORD-5511',8,'Packed',{name:'Hamza Tariq',phone:'0345-1122334',city:'Islamabad',address:'Street 45, F-10/3, near Markaz'},'cod',[['P5',1],['P12',1]],''),
+    mk('ORD-4890',15,'Shipped',{name:'Fatima Noor',phone:'0312-9988776',city:'Faisalabad',address:'Plot 7-C, Madina Town'},'bank',[['P2',1],['P4',1]],''),
+    mk('ORD-4102',40,'Delivered',{name:'Usman Khalid',phone:'0322-5566778',city:'Multan',address:'House 14, Gulgasht Colony'},'cod',[['P7',1],['P9',1]],''),
+    mk('ORD-3345',70,'Delivered',{name:'Zainab Raza',phone:'0336-4433221',city:'Peshawar',address:'University Town, Street 12'},'wallet',[['P13',1],['P14',1]],''),
+    mk('ORD-2210',100,'Delivered',{name:'Ahmed Sheikh',phone:'0300-7788990',city:'Karachi',address:'Bungalow 33, PECHS Block 2'},'cod',[['P16',1],['P18',2]],'FESTIVE10'),
+    mk('ORD-1024',130,'Cancelled',{name:'Sara Imran',phone:'0347-6655443',city:'Lahore',address:'Office 8, Main Boulevard Gulberg'},'cod',[['P6',1]],'')
+  ];
+  /* reflect demo sales in stock/sold a little */
+  products.forEach(p=>{ if(p.flashSale) p.sold+=Math.floor(p.ratingCount/6); });
+  return db;
+}
+function iso(t){ return new Date(t).toISOString().slice(0,10); }
+function effPrice(p){ return (p.discountPrice && p.discountPrice<p.price)?p.discountPrice:p.price; }
+
+/* ---------- persistent storage engine: IndexedDB + LocalStorage mirror ---------- */
+const IDB_NAME='shopora_idb_v1', IDB_VER=1;
+const IDB_STORES=['products','orders','vendors','coupons','banners','categories','meta'];
+let __idbPromise=null;
+function idbOpen(){
+  if(__idbPromise)return __idbPromise;
+  __idbPromise=new Promise(resolve=>{
+    try{
+      if(!('indexedDB' in window)){resolve(null);return;}
+      const req=indexedDB.open(IDB_NAME,IDB_VER);
+      req.onupgradeneeded=e=>{
+        const db=e.target.result;
+        IDB_STORES.forEach(s=>{if(!db.objectStoreNames.contains(s))db.createObjectStore(s,{keyPath:s==='meta'?'key':'id'});});
+      };
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>resolve(null);
+      req.onblocked=()=>resolve(null);
+    }catch(err){resolve(null);}
+  });
+  return __idbPromise;
+}
+/* write the entire DB to IndexedDB immediately (fire-and-forget, best-effort) */
+function idbSaveAll(db){
+  idbOpen().then(idb=>{
+    if(!idb)return;
+    try{
+      const tx=idb.transaction(IDB_STORES,'readwrite');
+      const putStore=(name,rows)=>{const st=tx.objectStore(name);st.clear();(rows||[]).forEach(r=>{try{st.put(r);}catch(e){}});};
+      putStore('products',db.products);
+      putStore('orders',db.orders);
+      putStore('vendors',db.vendors);
+      putStore('coupons',db.coupons);
+      putStore('banners',db.banners);
+      putStore('categories',db.categories);
+      putStore('meta',[{key:'settings',value:db.settings},{key:'users',value:db.users||[defaultAdmin()]}]);
+    }catch(err){/* LocalStorage mirror still holds the data */}
+  }).catch(()=>{});
+}
+function idbLoadAll(){
+  return idbOpen().then(idb=>new Promise(resolve=>{
+    if(!idb){resolve(null);return;}
+    try{
+      const tx=idb.transaction(IDB_STORES,'readonly');
+      const out={};let pending=IDB_STORES.length;
+      IDB_STORES.forEach(s=>{
+        const rq=tx.objectStore(s).getAll();
+        rq.onsuccess=()=>{out[s]=rq.result||[];if(--pending===0)resolve(out);};
+        rq.onerror=()=>resolve(null);
+      });
+    }catch(err){resolve(null);}
+  })).catch(()=>null);
+}
+function assembleFromIDB(raw){
+  if(!raw||!Array.isArray(raw.meta)||!raw.meta.length)return null;
+  const sRec=raw.meta.find(m=>m.key==='settings');
+  if(!sRec||!sRec.value)return null;
+  const uRec=raw.meta.find(m=>m.key==='users');
+  return {
+    settings:sRec.value,
+    users:(uRec&&Array.isArray(uRec.value)&&uRec.value.length)?uRec.value:[defaultAdmin()],
+    products:raw.products||[],orders:raw.orders||[],vendors:raw.vendors||[],
+    coupons:raw.coupons||[],banners:raw.banners||[],
+    categories:(raw.categories&&raw.categories.length)?raw.categories:JSON.parse(JSON.stringify(CATS))
+  };
+}
+function lsGetDB(){
+  try{
+    const d=JSON.parse(localStorage.getItem(LS_DB));
+    if(d&&d.settings&&Array.isArray(d.products)&&Array.isArray(d.orders)){
+      if(!Array.isArray(d.categories)||!d.categories.length)d.categories=JSON.parse(JSON.stringify(CATS));
+      if(!Array.isArray(d.users)||!d.users.length)d.users=[defaultAdmin()];
+      return d;
+    }
+  }catch(e){}
+  return null;
+}
+function emptyDB(){
+  return {
+    settings:{storeName:'Shopora',currency:'Rs.',deliveryFee:199,freeShipOver:3000},
+    users:[defaultAdmin()],vendors:[],products:[],coupons:[],banners:[],orders:[],
+    categories:JSON.parse(JSON.stringify(CATS))
+  };
+}
+/* Smart first-time seed: only when DB is completely empty AND never initialized */
+async function bootDatabase(){
+  const idb=await idbOpen();
+  window.__engine=idb?'IndexedDB + LocalStorage mirror':'LocalStorage (IndexedDB unavailable)';
+  const initialized=localStorage.getItem('shopora_initialized_v1');
+  let data=null;
+  if(idb)data=assembleFromIDB(await idbLoadAll());
+  if(!data)data=lsGetDB();
+  if(!data){
+    if(!initialized){data=seedDB();window.__freshSeed=true;}
+    else{data=emptyDB();window.__emptyStart=true;}
+  }
+  localStorage.setItem('shopora_initialized_v1','1');
+  DB=data;
+  saveDB();
+}
+/* ---------- load / save ---------- */
+let DB=null;
+let CART=JSON.parse(localStorage.getItem(LS_CART)||'[]');
+let WISH=JSON.parse(localStorage.getItem(LS_WISH)||'[]');
+let SESSION=JSON.parse(localStorage.getItem(LS_SESS)||'null');
+let APPLIED_COUPON=localStorage.getItem(LS_COUPON)||'';
+function saveDB(){
+  window.__lastSaved=Date.now();
+  try{localStorage.setItem(LS_DB,JSON.stringify(DB));}catch(e){window.__lsMirrorFull=true;}
+  idbSaveAll(DB);
+  const t=new Date().toLocaleTimeString();
+  ['db-last-saved','ls-last-saved'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=t;});
+}
+const saveCart=()=>{localStorage.setItem(LS_CART,JSON.stringify(CART));localStorage.setItem(LS_COUPON,APPLIED_COUPON);};
+const saveWish=()=>localStorage.setItem(LS_WISH,JSON.stringify(WISH));
+const saveSess=()=>localStorage.setItem(LS_SESS,JSON.stringify(SESSION));
+
+/* ---------- app state ---------- */
+const STATE={ filters:{q:'',cat:'All',maxPrice:15000,sort:'featured'}, slide:0, heroTimer:null, authPortal:'admin', adminTab:'dashboard', vendorTab:'vdash', pm:null, adminPTab:'all', adminOFilter:'All', adminPSearch:'' };
+const CHARTS={};
+let confirmCb=null;
+
+/* ══════════ UTILITIES ══════════ */
+const fmt=n=>DB.settings.currency+' '+Math.round(Number(n)||0).toLocaleString('en-PK');
+const fmtDate=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const timeAgo=t=>{const d=Date.now()-t;if(d<DAY)return'today';const days=Math.floor(d/DAY);if(days<30)return days+'d ago';const m=Math.floor(days/30);return m<12?m+'mo ago':Math.floor(m/12)+'y ago';};
+const byId=id=>DB.products.find(p=>p.id===id);
+const vendorById=id=>DB.vendors.find(v=>v.id===id);
+const discPct=p=>p.discountPrice&&p.discountPrice<p.price?Math.round((1-p.discountPrice/p.price)*100):0;
+function starsHTML(r){let h='';for(let i=1;i<=5;i++){h+=i<=Math.round(r)?'<i class="fa-solid fa-star text-gold-500"></i>':'<i class="fa-regular fa-star text-ink-400"></i>';}return h;}
+function imgFail(el){el.onerror=null;el.src=FALLBACK_IMG;}
+function genOrderId(){let id;do{id='ORD-'+Math.floor(1000+Math.random()*9000);}while(DB.orders.some(o=>o.id===id));return id;}
+function kpi(icon,label,value,sub,color,action,tab){return `<button data-action="${action||''}" data-tab="${tab||''}" class="card p-4 sm:p-5 text-left hover:shadow-lg hover:-translate-y-0.5 transition group ${action?'cursor-pointer':'cursor-default'}">
+  <div class="flex items-start justify-between"><span class="w-10 h-10 rounded-xl flex items-center justify-center text-lg ${color}"><i class="fa-solid ${icon}"></i></span>${sub?`<span class="text-[10.5px] font-800 text-ink-400 uppercase tracking-wider">${sub}</span>`:''}</div>
+  <p class="font-display text-xl sm:text-2xl xl:text-[1.7rem] font-bold text-pine-950 mt-3 leading-tight break-words [overflow-wrap:anywhere]">${value}</p><p class="text-[12px] font-700 text-ink-600 mt-1.5">${label}</p></button>`;}
+
+/* ══════════ TOASTS & CONFIRM ══════════ */
+function toast(msg,type='success'){
+  const icons={success:'fa-circle-check text-pine-300',error:'fa-circle-xmark text-flame-500',info:'fa-circle-info text-gold-400',warn:'fa-triangle-exclamation text-gold-400'};
+  const el=document.createElement('div');el.className='toast';
+  el.innerHTML=`<i class="fa-solid ${icons[type]||icons.info} text-lg mt-0.5"></i><p class="text-[13px] font-700 leading-snug flex-1">${msg}</p><span class="bar"></span>`;
+  $('#toast-root').appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),320);},3200);
+}
+function askConfirm(title,msg,cb){$('#confirm-title').textContent=title;$('#confirm-msg').textContent=msg;confirmCb=cb;openModal('modal-confirm');}
+
+/* ══════════ MODALS & DRAWERS ══════════ */
+function openModal(id){const m=$('#'+id);m.classList.remove('hidden');m.style.display='flex';requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('show')));document.body.style.overflow='hidden';}
+function closeModal(id){const m=$('#'+id);m.classList.remove('show');setTimeout(()=>{m.style.display='none';if(!$$('.modal.show').length&&!$$('.drawer.show').length)document.body.style.overflow='';},230);}
+function openDrawer(id){$('#'+id+'-backdrop').classList.add('show');$('#'+id).classList.add('show');document.body.style.overflow='hidden';}
+function closeDrawer(id){$('#'+id+'-backdrop').classList.remove('show');$('#'+id).classList.remove('show');if(!$$('.modal.show').length&&!$$('.drawer.show').length)document.body.style.overflow='';}
+
+/* ══════════ PORTALS & AUTH ══════════ */
+function switchView(name){
+  ['view-store','view-admin','view-vendor'].forEach(v=>$('#'+v).classList.add('hidden'));
+  $('#view-'+name).classList.remove('hidden');
+  document.body.dataset.portal=name;
+  window.scrollTo({top:0});
+  $('#portal-label').textContent=name==='store'?'Storefront':name==='admin'?'Admin HQ':'Vendor Hub';
+}
+function selectPortal(name){
+  $('#portal-menu').classList.add('hidden');
+  if(name==='store'){switchView('store');return;}
+  if(name==='admin'){
+    if(SESSION&&SESSION.role==='admin'){switchView('admin');renderAdmin();}
+    else openAuth('admin','login');
+    return;
+  }
+  if(name==='vendor'){
+    if(SESSION&&SESSION.role==='vendor'){switchView('vendor');renderVendor();}
+    else openAuth('vendor','login');
+  }
+}
+function openAuth(portal,tab){
+  STATE.authPortal=portal;
+  setAuthTab(tab||'login');
+  const admin=portal==='admin';
+  $('#auth-portal-kicker').textContent=admin?'Admin Portal':'Seller / Vendor Portal';
+  $('#auth-portal-title').textContent=admin?'Shopora HQ — Control Panel':'Vendor Hub — Sell on Shopora';
+  $('#auth-portal-note').innerHTML=admin
+    ?'<i class="fa-solid fa-shield-halved text-pine-600 mr-1.5"></i>Restricted area. Sign in with the store admin account (<b>admin@store.com</b> / <b>admin123</b>).'
+    :'<i class="fa-solid fa-truck-ramp-box text-flame-500 mr-1.5"></i>Sign in with a vendor account (<b>vendor@store.com</b> / <b>vendor123</b>) or register a new store.';
+  $('#auth-tab-register').style.display=admin?'none':'';
+  $('#login-error').classList.add('hidden');
+  openModal('modal-auth');
+}
+function setAuthTab(tab){
+  const login=tab==='login';
+  $('#form-login').classList.toggle('hidden',!login);
+  $('#form-register').classList.toggle('hidden',login);
+  $('#auth-tab-login').className='flex-1 py-2 rounded-md text-[13px] font-800 '+(login?'bg-white shadow-sm text-pine-900':'text-ink-400');
+  $('#auth-tab-register').className='flex-1 py-2 rounded-md text-[13px] font-800 '+(login?'text-ink-400':'bg-white shadow-sm text-pine-900');
+}
+function handleLogin(e){
+  e.preventDefault();
+  const email=$('#login-email').value.trim().toLowerCase(), pass=$('#login-pass').value;
+  const err=$('#login-error');
+  if(STATE.authPortal==='admin'){
+    const u=DB.users.find(u=>u.role==='admin'&&u.email.toLowerCase()===email&&u.pass===pass);
+    if(!u){err.textContent='Invalid admin credentials. Hint: admin@store.com / admin123';err.classList.remove('hidden');return;}
+    SESSION={role:'admin',name:u.name,email:u.email};saveSess();closeModal('modal-auth');
+    toast('Welcome back, '+u.name.split(' ')[0]+'! Admin portal unlocked.','success');
+    switchView('admin');renderAdmin();renderAuthArea();
+  }else{
+    const v=DB.vendors.find(v=>v.email.toLowerCase()===email&&v.pass===pass);
+    if(!v){err.textContent='No vendor account matches those credentials.';err.classList.remove('hidden');return;}
+    if(v.status==='pending'){err.textContent='Your vendor account is still awaiting admin approval.';err.classList.remove('hidden');return;}
+    if(v.status==='rejected'){err.textContent='This vendor account has been rejected. Contact store support.';err.classList.remove('hidden');return;}
+    SESSION={role:'vendor',name:v.store,email:v.email,vendorId:v.id};saveSess();closeModal('modal-auth');
+    toast('Welcome back, '+v.store+'!','success');
+    switchView('vendor');renderVendor();renderAuthArea();
+  }
+}
+function handleRegister(e){
+  e.preventDefault();
+  const store=$('#reg-store').value.trim(),owner=$('#reg-name').value.trim(),email=$('#reg-email').value.trim().toLowerCase(),pass=$('#reg-pass').value;
+  if(DB.vendors.some(v=>v.email.toLowerCase()===email)){toast('A vendor with this email already exists.','error');return;}
+  DB.vendors.push({id:'v-'+Date.now(),store,owner,email,pass,status:'pending',commission:12,joined:Date.now()});
+  saveDB();e.target.reset();setAuthTab('login');
+  toast('Registration submitted! Your store is pending admin approval.','success');
+}
+function logout(){SESSION=null;saveSess();switchView('store');renderAuthArea();toast('You have been signed out.','info');}
+function renderAuthArea(){
+  const el=$('#auth-area');
+  if(!SESSION){el.innerHTML=`<button data-action="open-auth" data-portal="store" class="btn btn-primary btn-sm !text-[12.5px]"><i class="fa-solid fa-user"></i><span class="hidden sm:inline">Sign In</span></button>`;return;}
+  const initials=SESSION.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  el.innerHTML=`<div class="flex items-center gap-1.5">
+    <button data-action="${SESSION.role==='admin'?'select-portal':'select-portal'}" data-portal="${SESSION.role}" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full border border-line bg-white hover:border-pine-500 transition" title="${esc(SESSION.name)} (${SESSION.role})">
+      <span class="w-7 h-7 rounded-full ${SESSION.role==='admin'?'bg-pine-800':'bg-flame-500'} text-white text-[10.5px] font-800 flex items-center justify-center">${initials}</span>
+      <span class="hidden md:block text-[12px] font-800 text-pine-900 max-w-[90px] truncate">${esc(SESSION.name)}</span>
+    </button>
+    <button data-action="logout" class="btn btn-ghost !p-2" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button></div>`;
+}
+
+/* ══════════ STOREFRONT ══════════ */
+function renderTicker(){
+  const msgs=['<i class="fa-solid fa-bolt text-gold-400 mr-1.5"></i>Flash Sale live — up to 30% off tech','<i class="fa-solid fa-truck-fast text-gold-400 mr-1.5"></i>Free delivery on orders over '+fmt(DB.settings.freeShipOver),'<i class="fa-solid fa-ticket text-gold-400 mr-1.5"></i>Use code WELCOME20 for 20% off your first order','<i class="fa-solid fa-shield-halved text-gold-400 mr-1.5"></i>100% buyer protection on every order'];
+  const one=msgs.map(m=>`<span class="mx-8 flex items-center whitespace-nowrap">${m}</span>`).join('');
+  $('#ticker-track').innerHTML=one+one;
+}
+function renderHero(){
+  const bs=DB.banners.filter(b=>b.active);
+  const track=$('#hero-track');
+  if(!bs.length){track.innerHTML=`<div class="w-full py-24 text-center text-pine-200 font-700">No active banners — add one from Admin → Marketing.</div>`;$('#hero-dots').innerHTML='';return;}
+  track.innerHTML=bs.map((b,i)=>`
+    <div class="min-w-full">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid md:grid-cols-2 gap-8 items-center">
+        <div class="relative z-10">
+          <p class="chip bg-gold-500 text-pine-950 mb-4"><i class="fa-solid fa-fire"></i>${esc(b.kicker||'Featured')}</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-cream-50 leading-[1.08]">${esc(b.title)}</h1>
+          <p class="text-pine-200 font-600 mt-4 max-w-md text-[14.5px] leading-relaxed">${esc(b.sub||'')}</p>
+          <div class="flex flex-wrap gap-3 mt-7">
+            <button data-action="goto-shop" class="btn btn-gold">${esc(b.cta||'Shop now')}<i class="fa-solid fa-arrow-right"></i></button>
+            <button data-action="open-track" class="btn !border-white/25 !text-white hover:!bg-white/10"><i class="fa-solid fa-route"></i>Track Order</button>
+          </div>
+          <div class="flex flex-wrap gap-x-6 gap-y-3 mt-8 text-pine-200">
+            <div><p class="font-display text-xl font-bold text-gold-400">18+</p><p class="text-[10.5px] font-700 uppercase tracking-wider">Live products</p></div>
+            <div><p class="font-display text-xl font-bold text-gold-400">2–4d</p><p class="text-[10.5px] font-700 uppercase tracking-wider">Delivery</p></div>
+            <div><p class="font-display text-xl font-bold text-gold-400">4.7<i class="fa-solid fa-star text-[11px] ml-1"></i></p><p class="text-[10.5px] font-700 uppercase tracking-wider">Avg rating</p></div>
+          </div>
+        </div>
+        <div class="relative hidden md:block">
+          <div class="absolute -inset-3 border-2 border-gold-500/40 rounded-2xl translate-x-4 translate-y-4"></div>
+          <img src="${b.img||FALLBACK_IMG}" onerror="imgFail(this)" alt="${esc(b.title)}" class="relative rounded-2xl object-cover w-full h-72 lg:h-80 shadow-2xl slide-img">
+          <div class="floaty absolute -left-5 top-6 bg-white rounded-xl shadow-xl px-4 py-2.5 flex items-center gap-2.5"><i class="fa-solid fa-truck-fast text-pine-700"></i><span class="text-[12px] font-800">Fast delivery</span></div>
+          <div class="floaty absolute -right-3 bottom-8 bg-gold-500 rounded-xl shadow-xl px-4 py-2.5 flex items-center gap-2" style="animation-delay:1.2s"><i class="fa-solid fa-tag text-pine-950"></i><span class="text-[12px] font-800 text-pine-950">Up to 40% off</span></div>
+        </div>
+      </div>
+    </div>`).join('');
+  $('#hero-dots').innerHTML=bs.map((_,i)=>`<button data-action="slide-dot" data-i="${i}" class="hero-dot h-2.5 rounded-full transition-all ${i===0?'w-7 bg-gold-500':'w-2.5 bg-white/40 hover:bg-white/70'}"></button>`).join('');
+  STATE.slide=0;goSlide(0,true);
+}
+function goSlide(i,instant){
+  const n=DB.banners.filter(b=>b.active).length;if(!n)return;
+  STATE.slide=((i%n)+n)%n;
+  const track=$('#hero-track');
+  if(instant){track.style.transition='none';}
+  track.style.transform=`translateX(-${STATE.slide*100}%)`;
+  if(instant){requestAnimationFrame(()=>track.style.transition='');}
+  $$('.hero-dot').forEach((d,di)=>{d.className='hero-dot h-2.5 rounded-full transition-all '+(di===STATE.slide?'w-7 bg-gold-500':'w-2.5 bg-white/40 hover:bg-white/70');});
+}
+function startHeroTimer(){clearInterval(STATE.heroTimer);STATE.heroTimer=setInterval(()=>{if(!document.hidden)goSlide(STATE.slide+1);},5200);}
+
+function renderFlash(){
+  const prods=DB.products.filter(p=>p.status==='active'&&p.flashSale&&p.stock>0);
+  $('#flash-row').innerHTML=prods.map(p=>{
+    const pct=discPct(p), soldPct=Math.min(96,Math.round(p.sold/(p.sold+p.stock)*100));
+    return `<div class="snap-start shrink-0 w-56 card overflow-hidden pcard">
+      <div class="relative h-40 overflow-hidden bg-cream-100 cursor-pointer" data-action="open-product" data-id="${p.id}">
+        <img src="${p.images[0]}" onerror="imgFail(this)" class="w-full h-full object-cover imgzoom" alt="${esc(p.title)}">
+        ${pct?`<span class="chip absolute top-2.5 left-2.5 bg-flame-500 text-white">-${pct}%</span>`:''}
+      </div>
+      <div class="p-3.5">
+        <p class="text-[13px] font-800 clamp2 leading-snug cursor-pointer hover:text-pine-700" data-action="open-product" data-id="${p.id}">${esc(p.title)}</p>
+        <div class="flex items-baseline gap-2 mt-1.5"><span class="font-display font-bold text-pine-900">${fmt(effPrice(p))}</span>${pct?`<span class="text-[11.5px] text-ink-400 line-through font-600">${fmt(p.price)}</span>`:''}</div>
+        <div class="mt-2.5 h-1.5 rounded-full bg-cream-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-gold-500 to-flame-500 rounded-full" style="width:${soldPct}%"></div></div>
+        <p class="text-[10.5px] font-700 text-flame-500 mt-1"><i class="fa-solid fa-fire mr-0.5"></i>${soldPct}% claimed</p>
+        <button data-action="quick-add" data-id="${p.id}" class="btn btn-primary btn-sm w-full mt-2.5"><i class="fa-solid fa-cart-plus"></i>Add to Cart</button>
+      </div></div>`;
+  }).join('')||`<p class="text-sm text-ink-400 font-600 py-8">No flash deals right now — check back soon!</p>`;
+}
+function tickFlash(){
+  const end=new Date();end.setHours(23,59,59,999);
+  let s=Math.max(0,Math.floor((end-Date.now())/1000));
+  const pad=n=>String(n).padStart(2,'0');
+  $('#ft-h').textContent=pad(Math.floor(s/3600));$('#ft-m').textContent=pad(Math.floor(s%3600/60));$('#ft-s').textContent=pad(s%60);
+}
+function renderCats(){
+  $('#category-grid').innerHTML=(DB.categories||CATS).map(c=>{
+    const n=DB.products.filter(p=>p.status==='active'&&p.category===c.name).length;
+    return `<button data-action="set-cat" data-cat="${c.name}" class="group relative rounded-xl overflow-hidden text-left aspect-[4/3.1] sm:aspect-[4/4.4]">
+      <img src="${c.img}" onerror="imgFail(this)" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="${c.name}">
+      <div class="absolute inset-0 bg-gradient-to-t from-pine-950/85 via-pine-950/25 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-4">
+        <span class="w-8 h-8 rounded-lg bg-gold-500 text-pine-950 flex items-center justify-center text-sm mb-2"><i class="fa-solid ${c.icon}"></i></span>
+        <p class="font-display font-bold text-white text-lg leading-none">${c.name}</p>
+        <p class="text-[11.5px] text-pine-200 font-700 mt-1">${n} products <i class="fa-solid fa-arrow-right ml-1 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></i></p>
+      </div></button>`;
+  }).join('');
+  $('#foot-cats').innerHTML=(DB.categories||CATS).map(c=>`<li><button data-action="set-cat" data-cat="${c.name}" class="hover:text-gold-400 transition">${c.name}</button></li>`).join('');
+}
+function renderChips(){
+  const all=['All',...(DB.categories||CATS).map(c=>c.name)];
+  $('#cat-chips').innerHTML=all.map(c=>`<button data-action="set-cat" data-cat="${c}" class="chip !text-[12px] !px-3.5 !py-1.5 transition cursor-pointer shrink-0 whitespace-nowrap ${STATE.filters.cat===c?'bg-pine-800 text-white':'bg-cream-100 text-ink-600 hover:bg-pine-100 border border-line'}">${c}</button>`).join('');
+}
+function filteredProducts(){
+  const f=STATE.filters;
+  let list=DB.products.filter(p=>p.status==='active');
+  if(f.q)list=list.filter(p=>(p.title+' '+p.category+' '+p.description).toLowerCase().includes(f.q));
+  if(f.cat!=='All')list=list.filter(p=>p.category===f.cat);
+  list=list.filter(p=>effPrice(p)<=f.maxPrice);
+  if(f.sort==='price-asc')list.sort((a,b)=>effPrice(a)-effPrice(b));
+  else if(f.sort==='price-desc')list.sort((a,b)=>effPrice(b)-effPrice(a));
+  else if(f.sort==='newest')list.sort((a,b)=>b.createdAt-a.createdAt);
+  else if(f.sort==='rating')list.sort((a,b)=>b.rating-a.rating);
+  else list.sort((a,b)=>b.sold-a.sold);
+  return list;
+}
+function productCard(p){
+  const pct=discPct(p), wished=WISH.includes(p.id);
+  const v=p.vendorId!=='admin'?vendorById(p.vendorId):null;
+  return `<div class="pcard card overflow-hidden flex flex-col">
+    <div class="relative h-44 sm:h-52 overflow-hidden bg-cream-100 cursor-pointer" data-action="open-product" data-id="${p.id}">
+      <img src="${p.images[0]}" onerror="imgFail(this)" class="w-full h-full object-cover imgzoom" alt="${esc(p.title)}" loading="lazy">
+      ${pct?`<span class="chip absolute top-2.5 left-2.5 bg-flame-500 text-white">-${pct}%</span>`:''}
+      ${p.stock<=5?`<span class="chip absolute bottom-2.5 left-2.5 ${p.stock===0?'bg-ink-400 text-white':'bg-gold-500 text-pine-950'}">${p.stock===0?'Out of stock':'Only '+p.stock+' left'}</span>`:''}
+      <button data-action="toggle-wish" data-id="${p.id}" class="absolute top-2.5 right-2.5 w-8.5 h-8.5 w-9 h-9 rounded-full bg-white/95 shadow-md flex items-center justify-center hover:scale-110 transition ${wished?'text-flame-500':'text-ink-400'}" aria-label="Wishlist"><i class="fa-${wished?'solid':'regular'} fa-heart"></i></button>
+      <div class="quick absolute bottom-2.5 right-2.5">
+        <button data-action="quick-add" data-id="${p.id}" ${p.stock===0?'disabled':''} class="btn btn-gold btn-sm shadow-lg"><i class="fa-solid fa-cart-plus"></i></button>
+      </div>
+    </div>
+    <div class="p-3.5 flex flex-col flex-1">
+      <p class="text-[10px] font-800 uppercase tracking-wider text-ink-400">${p.category}${v?' · '+esc(v.store):''}</p>
+      <p class="text-[13.5px] font-800 clamp2 leading-snug mt-1 cursor-pointer hover:text-pine-700 transition" data-action="open-product" data-id="${p.id}">${esc(p.title)}</p>
+      <div class="flex items-center gap-1.5 mt-1.5 text-[11px]"><span class="text-gold-500 text-[12px]">${starsHTML(p.rating)}</span><span class="font-800 text-ink-600">${p.rating}</span><span class="text-ink-400 font-600">(${p.ratingCount})</span></div>
+      <div class="flex items-center justify-between mt-auto pt-2.5">
+        <div class="flex items-baseline gap-1.5"><span class="font-display font-bold text-[15px] text-pine-950">${fmt(effPrice(p))}</span>${pct?`<span class="text-[11px] text-ink-400 line-through font-600">${fmt(p.price)}</span>`:''}</div>
+        <button data-action="quick-add" data-id="${p.id}" ${p.stock===0?'disabled':''} class="sm:hidden btn btn-primary btn-sm !px-2.5"><i class="fa-solid fa-cart-plus"></i></button>
+      </div>
+    </div></div>`;
+}
+function renderGrid(){
+  const list=filteredProducts();
+  $('#product-grid').innerHTML=list.map(productCard).join('');
+  $('#grid-empty').classList.toggle('hidden',list.length>0);
+  const f=STATE.filters,active=f.q||f.cat!=='All'||f.maxPrice<15000||f.sort!=='featured';
+  $('#grid-meta').innerHTML=active?`Showing <b class="text-pine-800">${list.length}</b> of ${DB.products.filter(p=>p.status==='active').length} products`:`${list.length} products live on the storefront`;
+  renderChips();
+}
+function setCat(cat){STATE.filters.cat=cat;renderGrid();$('#shop-section').scrollIntoView({behavior:'smooth'});}
+function clearFilters(){STATE.filters={q:'',cat:'All',maxPrice:15000,sort:'featured'};$('#search-input').value='';$('#search-input-m').value='';$('#price-max').value=15000;$('#sort-select').value='featured';$('#price-label').textContent='Rs. 15,000';renderGrid();}
+
+/* ══════════ PRODUCT DETAIL MODAL ══════════ */
+function openProduct(id){
+  const p=byId(id);if(!p)return;
+  STATE.pm={id,size:(p.sizes&&p.sizes[0])||null,color:(p.colors&&p.colors[0])||null,qty:1,img:0};
+  renderPM();openModal('modal-product');
+}
+function renderPM(){
+  const p=byId(STATE.pm.id),s=STATE.pm,pct=discPct(p);
+  const v=p.vendorId!=='admin'?vendorById(p.vendorId):null;
+  $('#pm-body').innerHTML=`
+  <div class="grid md:grid-cols-2">
+    <div class="bg-cream-100 p-6 flex flex-col gap-3">
+      <div class="relative rounded-xl overflow-hidden aspect-square bg-white">
+        <img id="pm-main-img" src="${p.images[s.img]||p.images[0]}" onerror="imgFail(this)" class="w-full h-full object-cover" alt="${esc(p.title)}">
+        ${pct?`<span class="chip absolute top-3 left-3 bg-flame-500 text-white !text-[12px]">SAVE ${pct}%</span>`:''}
+        <button data-action="toggle-wish" data-id="${p.id}" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:scale-110 transition ${WISH.includes(p.id)?'text-flame-500':'text-ink-400'}"><i class="fa-${WISH.includes(p.id)?'solid':'regular'} fa-heart text-lg"></i></button>
+      </div>
+      <div class="flex gap-2.5">
+        ${p.images.map((im,i)=>`<button data-action="pm-thumb" data-i="${i}" class="w-16 h-16 rounded-lg overflow-hidden border-2 transition ${i===s.img?'border-gold-500':'border-transparent opacity-70 hover:opacity-100'}"><img src="${im}" onerror="imgFail(this)" class="w-full h-full object-cover"></button>`).join('')}
+      </div>
+    </div>
+    <div class="p-6 sm:p-7 flex flex-col">
+      <div class="flex items-center justify-between">
+        <p class="text-[11px] font-800 uppercase tracking-[.14em] text-gold-600">${p.category}</p>
+        <span class="chip ${p.stock>5?'bg-pine-100 text-pine-700':p.stock>0?'bg-gold-100 text-gold-700':'bg-cream-200 text-ink-400'}"><i class="fa-solid fa-circle text-[6px]"></i>${p.stock>5?'In stock':p.stock>0?'Only '+p.stock+' left':'Out of stock'}</span>
+      </div>
+      <h3 class="font-display text-2xl font-bold text-pine-950 mt-2 leading-tight">${esc(p.title)}</h3>
+      <div class="flex items-center gap-2 mt-2 text-[12.5px]"><span>${starsHTML(p.rating)}</span><span class="font-800">${p.rating}</span><span class="text-ink-400 font-600">${p.ratingCount} ratings · ${p.sold} sold</span></div>
+      <div class="flex items-baseline gap-3 mt-4">
+        <span class="font-display text-3xl font-bold text-pine-900">${fmt(effPrice(p))}</span>
+        ${pct?`<span class="text-base text-ink-400 line-through font-600">${fmt(p.price)}</span><span class="chip bg-flame-100 text-flame-500">You save ${fmt(p.price-effPrice(p))}</span>`:''}
+      </div>
+      <p class="text-[13.5px] text-ink-600 font-600 leading-relaxed mt-4">${esc(p.description||'Quality-assured product shipped with care from the Shopora fulfilment network.')}</p>
+      ${p.sizes?`<div class="mt-5"><p class="lbl">Size</p><div class="flex flex-wrap gap-2">${p.sizes.map(sz=>`<button data-action="pm-size" data-val="${sz}" class="min-w-[46px] px-3 py-2 rounded-lg border text-[12.5px] font-800 transition ${s.size===sz?'border-pine-800 bg-pine-800 text-white':'border-line bg-white text-ink-600 hover:border-pine-500'}">${sz}</button>`).join('')}</div></div>`:''}
+      ${p.colors?`<div class="mt-4"><p class="lbl">Color</p><div class="flex gap-2.5">${p.colors.map(c=>`<button data-action="pm-color" data-val="${c}" class="w-9 h-9 rounded-full border-2 transition ${s.color===c?'border-gold-500 scale-110 shadow-md':'border-line'}" style="background:${c}"></button>`).join('')}</div></div>`:''}
+      <div class="flex items-center gap-4 mt-6">
+        <div class="flex items-center border border-line rounded-lg overflow-hidden">
+          <button data-action="pm-qty" data-d="-1" class="px-3.5 py-2.5 hover:bg-cream-100 font-800">−</button>
+          <span id="pm-qty" class="px-4 font-display font-bold">${s.qty}</span>
+          <button data-action="pm-qty" data-d="1" class="px-3.5 py-2.5 hover:bg-cream-100 font-800">+</button>
+        </div>
+        <button data-action="pm-add" ${p.stock===0?'disabled':''} class="btn btn-primary flex-1"><i class="fa-solid fa-cart-plus"></i>Add to Cart</button>
+      </div>
+      <button data-action="pm-buy" ${p.stock===0?'disabled':''} class="btn btn-gold w-full mt-2.5 !py-3"><i class="fa-solid fa-bolt"></i>Buy Now</button>
+      <div class="grid grid-cols-3 gap-2 mt-6 pt-4 border-t border-line text-center">
+        <div><i class="fa-solid fa-truck-fast text-pine-600"></i><p class="text-[10.5px] font-700 text-ink-600 mt-1">2–4 day delivery</p></div>
+        <div><i class="fa-solid fa-rotate-left text-pine-600"></i><p class="text-[10.5px] font-700 text-ink-600 mt-1">7-day returns</p></div>
+        <div><i class="fa-solid fa-shield-halved text-pine-600"></i><p class="text-[10.5px] font-700 text-ink-600 mt-1">Buyer protection</p></div>
+      </div>
+      <p class="text-[11px] text-ink-400 font-700 mt-3">SKU ${p.id} · Sold by ${v?esc(v.store):'Shopora Official'}</p>
+      <button data-action="close-modal" data-target="modal-product" class="md:hidden btn btn-ghost mt-4">Close</button>
+    </div>
+  </div>`;
+}
+
+/* ══════════ CART & WISHLIST ══════════ */
+const cartKey=ci=>ci.pid+'|'+(ci.size||'-')+'|'+(ci.color||'-');
+function addToCart(pid,qty=1,size=null,color=null,silent=false){
+  const p=byId(pid);if(!p||p.stock<1){toast('Sorry, this item is out of stock.','error');return false;}
+  size=size||(p.sizes&&p.sizes[0])||null;color=color||(p.colors&&p.colors[0])||null;
+  const key=pid+'|'+(size||'-')+'|'+(color||'-');
+  const ex=CART.find(c=>cartKey(c)===key);
+  const cur=ex?ex.qty:0;
+  if(cur+qty>p.stock){toast('Only '+p.stock+' unit(s) available in stock.','warn');return false;}
+  if(ex)ex.qty+=qty;else CART.push({pid,qty,size,color});
+  saveCart();renderBadges();renderCart();
+  if(!silent)toast('Added to cart — '+p.title,'success');
+  return true;
+}
+function renderBadges(){
+  const cn=CART.reduce((a,c)=>a+c.qty,0);
+  const cc=$('#cart-count');cc.textContent=cn;cc.classList.toggle('hidden',cn===0);
+  const wc=$('#wish-count');wc.textContent=WISH.length;wc.classList.toggle('hidden',WISH.length===0);
+}
+function renderWish(){
+  const box=$('#wish-items');
+  if(!WISH.length){
+    box.innerHTML=`<div class="text-center py-16"><i class="fa-regular fa-heart text-4xl text-cream-200"></i><p class="font-display font-bold mt-3">Your wishlist is empty</p><p class="text-[12.5px] text-ink-400 font-600 mt-1">Tap the heart on any product to save it for later.</p><button data-action="goto-shop" class="btn btn-primary btn-sm mt-4">Discover products</button></div>`;
+    return;
+  }
+  box.innerHTML=WISH.map(id=>{
+    const p=byId(id);if(!p)return'';
+    return `<div class="flex gap-3 items-start">
+      <img src="${p.images[0]}" onerror="imgFail(this)" class="w-16 h-16 rounded-lg object-cover border border-line cursor-pointer" data-action="open-product" data-id="${p.id}">
+      <div class="flex-1 min-w-0">
+        <p class="text-[13px] font-800 leading-snug clamp2">${esc(p.title)}</p>
+        <p class="text-[10.5px] text-ink-400 font-700 mt-0.5">${p.stock>0?(p.stock<=5?'Only '+p.stock+' left':'In stock'):'Out of stock'}</p>
+        <div class="flex items-center justify-between mt-2">
+          <span class="font-display font-bold text-[13.5px]">${fmt(effPrice(p))}</span>
+          <div class="flex gap-1.5">
+            <button data-action="wish-move" data-id="${p.id}" class="btn btn-primary btn-sm" ${p.stock===0?'disabled':''}><i class="fa-solid fa-cart-plus"></i>Move to cart</button>
+            <button data-action="toggle-wish" data-id="${p.id}" class="btn btn-outline btn-sm" title="Remove"><i class="fa-regular fa-trash-can"></i></button>
+          </div>
+        </div>
+      </div></div>`;
+  }).join('');
+}
+function validCoupon(c){return c&&c.active&&(!c.expiry||new Date(c.expiry+'T23:59:59')>=new Date());}
+function cartTotals(){
+  let sub=0;
+  CART.forEach(ci=>{const p=byId(ci.pid);if(p)sub+=effPrice(p)*ci.qty;});
+  const c=DB.coupons.find(x=>x.code===APPLIED_COUPON);
+  const disc=validCoupon(c)?Math.round(sub*c.percent/100):0;
+  const after=sub-disc;
+  const del=after<=0?0:(after>=DB.settings.freeShipOver?0:DB.settings.deliveryFee);
+  return {sub,disc,del,total:after+del};
+}
+function renderCart(){
+  const box=$('#cart-items');
+  $('#cart-items-count').textContent=CART.length?`(${CART.reduce((a,c)=>a+c.qty,0)} items)`:'';
+  if(!CART.length){
+    box.innerHTML=`<div class="text-center py-16"><i class="fa-solid fa-cart-shopping text-4xl text-cream-200"></i><p class="font-display font-bold mt-3">Your cart is empty</p><p class="text-[12.5px] text-ink-400 font-600 mt-1">Fill it with something you love.</p><button data-action="goto-shop" class="btn btn-primary btn-sm mt-4">Browse products</button></div>`;
+  }else{
+    box.innerHTML=CART.map(ci=>{
+      const p=byId(ci.pid);if(!p)return'';const key=cartKey(ci);
+      const variant=[ci.size,ci.color&&'<span class="inline-block w-2.5 h-2.5 rounded-full align-middle border border-line" style="background:'+ci.color+'"></span>'].filter(Boolean).join(' · ');
+      return `<div class="flex gap-3 items-start">
+        <img src="${p.images[0]}" onerror="imgFail(this)" class="w-16 h-16 rounded-lg object-cover border border-line cursor-pointer" data-action="open-product" data-id="${p.id}">
+        <div class="flex-1 min-w-0">
+          <p class="text-[13px] font-800 leading-snug clamp2">${esc(p.title)}</p>
+          ${variant?`<p class="text-[11px] text-ink-400 font-700 mt-0.5">${variant}</p>`:''}
+          <div class="flex items-center justify-between mt-2">
+            <div class="flex items-center border border-line rounded-md overflow-hidden">
+              <button data-action="cart-qty" data-key="${key}" data-d="-1" class="px-2.5 py-1 hover:bg-cream-100 text-sm font-800">−</button>
+              <span class="px-2.5 text-[12.5px] font-800">${ci.qty}</span>
+              <button data-action="cart-qty" data-key="${key}" data-d="1" class="px-2.5 py-1 hover:bg-cream-100 text-sm font-800">+</button>
+            </div>
+            <span class="font-display font-bold text-[13.5px]">${fmt(effPrice(p)*ci.qty)}</span>
+          </div>
+        </div>
+        <button data-action="cart-remove" data-key="${key}" class="text-ink-400 hover:text-flame-500 transition text-sm mt-1" title="Remove"><i class="fa-regular fa-trash-can"></i></button>
+      </div>`;
+    }).join('');
+  }
+  const t=cartTotals();
+  $('#cart-subtotal').textContent=fmt(t.sub);
+  $('#cart-discount-row').classList.toggle('hidden',!t.disc);
+  $('#cart-discount').textContent='− '+fmt(t.disc);
+  $('#cart-delivery').innerHTML=t.del===0&&t.sub>0?'<span class="text-pine-700">FREE</span>':fmt(t.del);
+  $('#cart-total').textContent=fmt(t.total);
+  $('#checkout-btn').disabled=!CART.length;
+  const c=DB.coupons.find(x=>x.code===APPLIED_COUPON);
+  const chip=$('#coupon-chip');
+  if(validCoupon(c)){chip.classList.remove('hidden');chip.innerHTML=`<span class="chip bg-pine-100 text-pine-800 !text-[12px]"><i class="fa-solid fa-ticket"></i>${c.code} applied — ${c.percent}% off<button data-action="remove-coupon" class="ml-1 hover:text-flame-500"><i class="fa-solid fa-xmark"></i></button></span>`;}
+  else{chip.classList.add('hidden');if(APPLIED_COUPON){APPLIED_COUPON='';saveCart();}}
+}
+function applyCoupon(){
+  const code=$('#coupon-input').value.trim().toUpperCase();
+  if(!code){toast('Enter a coupon code first.','warn');return;}
+  const c=DB.coupons.find(x=>x.code.toUpperCase()===code);
+  if(!c){toast('Invalid coupon code.','error');return;}
+  if(!c.active){toast('This coupon is no longer active.','error');return;}
+  if(c.expiry&&new Date(c.expiry+'T23:59:59')<new Date()){toast('Coupon '+c.code+' has expired.','error');return;}
+  APPLIED_COUPON=c.code;saveCart();renderCart();
+  $('#coupon-input').value='';
+  toast('Coupon '+c.code+' applied — '+c.percent+'% off!','success');
+}
+
+/* ══════════ CHECKOUT ══════════ */
+function openCheckout(){
+  if(!CART.length){toast('Your cart is empty.','warn');return;}
+  closeDrawer('drawer-cart');
+  $('#checkout-pane').classList.remove('hidden');$('#checkout-success').classList.add('hidden');
+  renderCheckoutSummary();openModal('modal-checkout');
+}
+function renderCheckoutSummary(){
+  const t=cartTotals();
+  $('#checkout-summary').innerHTML=CART.map(ci=>{const p=byId(ci.pid);if(!p)return'';
+    return `<div class="flex gap-2.5 items-center"><img src="${p.images[0]}" onerror="imgFail(this)" class="w-11 h-11 rounded-lg object-cover border border-line"><div class="flex-1 min-w-0"><p class="text-[12px] font-800 clamp2 leading-tight">${esc(p.title)}</p><p class="text-[10.5px] text-ink-400 font-700">Qty ${ci.qty}</p></div><span class="text-[12px] font-800">${fmt(effPrice(p)*ci.qty)}</span></div>`;}).join('')
+    +`<div class="divider !my-3"></div>
+    <div class="space-y-1 text-[12.5px] font-700">
+      <div class="flex justify-between text-ink-600"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
+      ${t.disc?`<div class="flex justify-between text-pine-700"><span>Coupon (${esc(APPLIED_COUPON)})</span><span>− ${fmt(t.disc)}</span></div>`:''}
+      <div class="flex justify-between text-ink-600"><span>Delivery</span><span>${t.del===0?'FREE':fmt(t.del)}</span></div>
+      <div class="flex justify-between font-display text-base font-bold text-pine-950 pt-1"><span>Total</span><span>${fmt(t.total)}</span></div>
+    </div>`;
+}
+function handleCheckout(e){
+  e.preventDefault();
+  const name=$('#co-name').value.trim(),phone=$('#co-phone').value.trim(),city=$('#co-city').value,address=$('#co-address').value.trim();
+  const digits=phone.replace(/\D/g,'');
+  if(digits.length<10){toast('Please enter a valid phone number (it doubles as your tracking ID).','error');return;}
+  const payment=(document.querySelector('input[name="payment"]:checked')||{}).value||'cod';
+  const items=CART.map(ci=>{const p=byId(ci.pid);return{pid:p.id,title:p.title,price:effPrice(p),qty:ci.qty,image:p.images[0],vendorId:p.vendorId,category:p.category,size:ci.size||null,color:ci.color||null};}).filter(i=>i.title);
+  if(!items.length){toast('Your cart is empty.','error');return;}
+  const t=cartTotals();
+  const order={id:genOrderId(),items,customer:{name,phone,city,address},payment,subtotal:t.sub,discount:t.disc,couponCode:APPLIED_COUPON,delivery:t.del,total:t.total,status:'Pending',history:[{status:'Pending',at:Date.now()}],readyFlags:{},createdAt:Date.now()};
+  items.forEach(i=>{const p=byId(i.pid);if(p){p.stock=Math.max(0,p.stock-i.qty);p.sold+=i.qty;}});
+  DB.orders.unshift(order);saveDB();
+  CART=[];APPLIED_COUPON='';saveCart();renderBadges();renderCart();renderFlash();renderGrid();
+  $('#checkout-pane').classList.add('hidden');$('#checkout-success').classList.remove('hidden');
+  $('#success-order-id').textContent=order.id;
+  STATE.lastOrder=order.id;
+  e.target.reset();
+  toast('Order '+order.id+' placed successfully!','success');
+}
+
+/* ══════════ ORDER TRACKING ══════════ */
+function openTrack(prefill){
+  openModal('modal-track');
+  if(prefill){$('#track-input').value=prefill;setTimeout(()=>lookupTrack(),80);}
+  else{$('#track-input').value='';$('#track-result').innerHTML=trackPlaceholder();}
+}
+function trackPlaceholder(){
+  return `<div class="text-center py-8 border-2 border-dashed border-line rounded-xl">
+    <i class="fa-solid fa-box-open text-3xl text-cream-200"></i>
+    <p class="font-800 mt-3 text-sm">Enter your Order ID or phone number</p>
+    <p class="text-[12px] text-ink-400 font-600 mt-1">Try the demo order <button class="text-pine-700 underline font-800" data-action="track-try">ORD-7208</button> or phone <button class="text-pine-700 underline font-800" data-action="track-try-phone">0312-9988776</button></p>
+  </div>`;
+}
+function lookupTrack(){
+  const q=$('#track-input').value.trim();
+  const box=$('#track-result');
+  if(!q){box.innerHTML=`<p class="text-sm font-700 text-flame-500 text-center py-6">Please enter an Order ID or phone number.</p>`;return;}
+  const qu=q.toUpperCase();
+  const digits=q.replace(/\D/g,'');
+  const o=DB.orders.find(o=>o.id.toUpperCase()===qu||o.id.toUpperCase()==='ORD-'+qu)||
+        (digits.length>=10&&DB.orders.find(o=>o.customer.phone.replace(/\D/g,'').endsWith(digits.slice(-10))));
+  if(!o){box.innerHTML=`<div class="text-center py-8"><i class="fa-regular fa-face-frown text-3xl text-ink-400"></i><p class="font-display font-bold mt-3">No order found</p><p class="text-[12.5px] text-ink-400 font-600 mt-1">Double-check the Order ID (e.g. ORD-7208) or the phone number used at checkout.</p></div>`;return;}
+  const idx=FLOW.indexOf(o.status);
+  const steps=FLOW.map((st,i)=>{
+    const done=o.status==='Cancelled'?false:i<idx, now=i===idx&&o.status!=='Cancelled';
+    const hist=o.history.find(h=>h.status===st);
+    return `<div class="tl-step ${done?'done':''} ${now?'now':''} flex flex-col items-center text-center flex-1 relative">
+      ${i>0?`<span class="absolute top-[21px] right-1/2 w-full h-0.5 ${i<=idx&&o.status!=='Cancelled'?'bg-pine-700':'bg-line'} -z-10"></span>`:''}
+      <span class="tl-ic relative z-10"><i class="fa-solid ${FLOW_ICONS[i]}"></i></span>
+      <p class="text-[11px] font-800 mt-2 ${done||now?'text-pine-900':'text-ink-400'}">${st}</p>
+      <p class="text-[9.5px] text-ink-400 font-700">${hist?fmtDate(hist.at):''}</p>
+    </div>`;
+  }).join('');
+  box.innerHTML=`
+    <div class="card !rounded-xl overflow-hidden">
+      <div class="bg-pine-950 text-white px-5 py-4 flex flex-wrap items-center gap-3">
+        <div><p class="text-[10px] uppercase tracking-[.16em] text-pine-300 font-800">Order</p><p class="font-display font-bold text-lg">${o.id}</p></div>
+        <div class="ml-auto text-right"><p class="text-[10px] uppercase tracking-[.16em] text-pine-300 font-800">Placed</p><p class="text-[13px] font-800">${fmtDate(o.createdAt)}</p></div>
+        <span class="chip ${o.status==='Delivered'?'bg-pine-500 text-white':o.status==='Cancelled'?'bg-flame-500 text-white':'bg-gold-500 text-pine-950'}">${o.status}</span>
+      </div>
+      <div class="p-5">
+        ${o.status==='Cancelled'?'<p class="text-[13px] font-800 text-flame-500 mb-4"><i class="fa-solid fa-ban mr-1.5"></i>This order was cancelled. Amounts (if paid) are refunded within 5 working days.</p>':''}
+        <div class="flex items-start">${steps}</div>
+        <div class="divider !my-5"></div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <p class="lbl">Deliver to</p>
+            <p class="text-[13px] font-800">${esc(o.customer.name)} · ${esc(o.customer.phone)}</p>
+            <p class="text-[12px] text-ink-600 font-600 mt-0.5">${esc(o.customer.address)}, ${esc(o.customer.city)}</p>
+            <p class="text-[12px] text-ink-600 font-600 mt-1.5"><i class="fa-solid fa-credit-card text-pine-600 mr-1"></i>${PAY_LABEL[o.payment]||o.payment}</p>
+          </div>
+          <div>
+            <p class="lbl">Items (${o.items.reduce((a,i)=>a+i.qty,0)})</p>
+            <div class="space-y-1.5">${o.items.map(i=>`<div class="flex items-center gap-2"><img src="${i.image}" onerror="imgFail(this)" class="w-8 h-8 rounded object-cover border border-line"><span class="text-[12px] font-700 flex-1 clamp2">${esc(i.title)} × ${i.qty}</span></div>`).join('')}</div>
+            <div class="flex justify-between font-display font-bold text-[15px] mt-2.5 pt-2 border-t border-line"><span>Total</span><span>${fmt(o.total)}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ══════════ ADMIN PORTAL ══════════ */
+const ADMIN_TITLES={dashboard:'Analytics Dashboard',products:'Product Management',orders:'Order Management',vendors:'Vendors & Approvals',marketing:'Marketing & Banners',settings:'Settings & Backup'};
+function renderAdmin(){
+  if(!SESSION||SESSION.role!=='admin')return;
+  const chip=$('#admin-user-chip');
+  chip.innerHTML=`<span class="w-8 h-8 rounded-full bg-pine-800 text-white text-[11px] font-800 flex items-center justify-center">${SESSION.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</span><span class="hidden sm:block text-[12.5px] font-800">${esc(SESSION.name)}</span>`;
+  renderAdminTab();
+}
+function setAdminTab(tab){
+  STATE.adminTab=tab;
+  $$('#admin-sidebar .snav[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  $('#admin-title').textContent=ADMIN_TITLES[tab]||'Dashboard';
+  $('#admin-sidebar').classList.add('-translate-x-full');$('#admin-backdrop').classList.add('hidden');
+  renderAdminTab();
+}
+function renderAdminTab(){
+  const box=$('#admin-content');
+  const r={dashboard:renderDashboard,products:renderAdminProducts,orders:renderAdminOrders,vendors:renderAdminVendors,marketing:renderMarketing,settings:renderSettings}[STATE.adminTab]||renderDashboard;
+  box.innerHTML=r();
+  if(STATE.adminTab==='dashboard')initDashCharts();
+}
+/* ---- dashboard ---- */
+function monthlyData(){
+  const labels=[],rev=[],cnt=[],keys=[];
+  const now=new Date();
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);labels.push(d.toLocaleString('en',{month:'short'}));keys.push(d.getFullYear()+'-'+d.getMonth());rev.push(0);cnt.push(0);}
+  DB.orders.forEach(o=>{if(o.status==='Cancelled')return;const d=new Date(o.createdAt),k=d.getFullYear()+'-'+d.getMonth();const ix=keys.indexOf(k);if(ix>-1){rev[ix]+=o.total;cnt[ix]++;}});
+  return {labels,rev,cnt};
+}
+function catRevenue(){
+  const map={};
+  DB.orders.forEach(o=>{if(o.status==='Cancelled')return;o.items.forEach(i=>{map[i.category||'Other']=(map[i.category||'Other']||0)+i.price*i.qty;});});
+  return {labels:Object.keys(map),vals:Object.values(map)};
+}
+function renderDashboard(){
+  const ok=DB.orders.filter(o=>o.status!=='Cancelled');
+  const revenue=ok.reduce((a,o)=>a+o.total,0);
+  const pending=DB.vendors.filter(v=>v.status==='pending').length+DB.products.filter(p=>p.status==='pending').length;
+  const low=DB.products.filter(p=>p.status==='active'&&p.stock<=5);
+  const pendV=DB.vendors.filter(v=>v.status==='pending');
+  const pendP=DB.products.filter(p=>p.status==='pending');
+  return `
+  <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3.5 min-w-0 max-w-full">
+    ${kpi('fa-sack-dollar','Total Revenue',fmt(revenue),'all time','bg-gold-100 text-gold-700')}
+    ${kpi('fa-cart-shopping','Total Orders',ok.length+' <span class="text-sm text-ink-400">/ '+DB.orders.length+'</span>','excl. cancelled','bg-pine-100 text-pine-700','admin-tab','orders')}
+    ${kpi('fa-box-open','Active Products',DB.products.filter(p=>p.status==='active').length,DB.products.filter(p=>p.status==='pending').length+' pending','bg-pine-100 text-pine-700','admin-tab','products')}
+    ${kpi('fa-store','Registered Vendors',DB.vendors.filter(v=>v.status==='approved').length+'<span class="text-sm text-ink-400"> / '+DB.vendors.length+'</span>','marketplace','bg-flame-100 text-flame-500','admin-tab','vendors')}
+    ${kpi('fa-hourglass-half','Pending Approvals',pending,'needs review',pending?'bg-flame-100 text-flame-500':'bg-cream-200 text-ink-400','admin-tab','vendors')}
+  </div>
+  <div class="grid xl:grid-cols-3 gap-4 mt-4">
+    <div class="card p-4 sm:p-5 xl:col-span-2 overflow-hidden min-w-0">
+      <div class="flex items-center justify-between gap-2 mb-4 min-w-0"><div class="min-w-0"><h3 class="font-display font-bold text-pine-950 truncate">Monthly Sales &amp; Orders</h3><p class="text-[11.5px] text-ink-400 font-700 truncate">Revenue (line) vs order count (bars) — last 6 months</p></div><span class="chip bg-pine-100 text-pine-700"><i class="fa-solid fa-chart-line"></i>Live</span></div>
+      <div class="h-72"><canvas id="chart-main"></canvas></div>
+    </div>
+    <div class="card p-4 sm:p-5 overflow-hidden min-w-0">
+      <h3 class="font-display font-bold text-pine-950 mb-1 truncate">Revenue by Category</h3>
+      <p class="text-[11.5px] text-ink-400 font-700 mb-4">Share of gross merchandise value</p>
+      <div class="h-56"><canvas id="chart-cat"></canvas></div>
+      <div id="cat-legend" class="mt-4 space-y-1.5"></div>
+    </div>
+  </div>
+  <div class="grid xl:grid-cols-3 gap-4 mt-4">
+    <div class="card p-4 sm:p-5 xl:col-span-1 overflow-hidden min-w-0">
+      <h3 class="font-display font-bold text-pine-950 mb-3 truncate"><i class="fa-solid fa-hourglass-half text-flame-500 mr-1.5"></i>Pending Approvals</h3>
+      ${pendV.length||pendP.length?`
+        ${pendV.map(v=>`<div class="flex items-center gap-2.5 py-2 border-b border-cream-200 last:border-0 min-w-0"><span class="w-8 h-8 rounded-lg bg-flame-100 text-flame-500 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-store"></i></span><div class="flex-1 min-w-0"><p class="text-[12.5px] font-800 truncate">${esc(v.store)}</p><p class="text-[10.5px] text-ink-400 font-700 truncate">New vendor · ${timeAgo(v.joined)}</p></div><button data-action="approve-vendor" data-id="${v.id}" class="btn btn-primary btn-sm !px-2.5 shrink-0" title="Approve"><i class="fa-solid fa-check"></i></button><button data-action="reject-vendor" data-id="${v.id}" class="btn btn-outline btn-sm !px-2.5 shrink-0" title="Reject"><i class="fa-solid fa-xmark"></i></button></div>`).join('')}
+        ${pendP.map(p=>`<div class="flex items-center gap-2.5 py-2 border-b border-cream-200 last:border-0 min-w-0"><img src="${p.images[0]}" onerror="imgFail(this)" class="w-8 h-8 rounded-lg object-cover border border-line shrink-0"><div class="flex-1 min-w-0"><p class="text-[12.5px] font-800 truncate">${esc(p.title)}</p><p class="text-[10.5px] text-ink-400 font-700 truncate">Vendor product · ${fmt(effPrice(p))}</p></div><button data-action="approve-product" data-id="${p.id}" class="btn btn-primary btn-sm !px-2.5 shrink-0"><i class="fa-solid fa-check"></i></button><button data-action="reject-product" data-id="${p.id}" class="btn btn-outline btn-sm !px-2.5 shrink-0"><i class="fa-solid fa-xmark"></i></button></div>`).join('')}
+      `:'<p class="text-[12.5px] text-ink-400 font-600 py-4 text-center">All caught up — nothing awaiting review. <i class="fa-regular fa-face-smile"></i></p>'}
+      <h3 class="font-display font-bold text-pine-950 mt-5 mb-2 truncate"><i class="fa-solid fa-triangle-exclamation text-gold-600 mr-1.5"></i>Low-Stock Alerts</h3>
+      ${low.length?low.map(p=>`<div class="flex items-center gap-2.5 py-1.5 min-w-0"><img src="${p.images[0]}" onerror="imgFail(this)" class="w-8 h-8 rounded-lg object-cover border border-line shrink-0"><p class="text-[12.5px] font-700 flex-1 truncate min-w-0">${esc(p.title)}</p><span class="chip ${p.stock===0?'bg-flame-500 text-white':'bg-gold-100 text-gold-700'}">${p.stock} left</span></div>`).join(''):'<p class="text-[12.5px] text-ink-400 font-600">All products sufficiently stocked.</p>'}
+    </div>
+    <div class="card p-4 sm:p-5 xl:col-span-2 overflow-hidden min-w-0">
+      <div class="flex items-center justify-between gap-2 mb-3 min-w-0"><h3 class="font-display font-bold text-pine-950 truncate min-w-0">Recent Orders</h3><button data-action="admin-tab" data-tab="orders" class="btn btn-outline btn-sm shrink-0">View all <i class="fa-solid fa-arrow-right"></i></button></div>
+      <div class="w-full max-w-full overflow-x-auto"><table class="tbl">
+        <thead><tr><th class="whitespace-nowrap">Order</th><th>Customer</th><th class="whitespace-nowrap">Items</th><th class="whitespace-nowrap">Total</th><th class="whitespace-nowrap">Status</th><th class="whitespace-nowrap">Date</th></tr></thead>
+        <tbody>${DB.orders.slice(0,6).map(o=>`<tr>
+          <td class="font-800 text-pine-800 whitespace-nowrap">${o.id}</td>
+          <td class="min-w-0"><p class="font-700">${esc(o.customer.name)}</p><p class="text-[11px] text-ink-400 font-600">${esc(o.customer.city)}</p></td>
+          <td class="whitespace-nowrap">${o.items.reduce((a,i)=>a+i.qty,0)}</td>
+          <td class="font-800 whitespace-nowrap">${fmt(o.total)}</td>
+          <td class="whitespace-nowrap">${statusChip(o.status)}</td>
+          <td class="text-ink-400 font-600 whitespace-nowrap">${fmtDate(o.createdAt)}</td>
+        </tr>`).join('')}</tbody></table></div>
+    </div>
+  </div>`;
+}
+function statusChip(s){
+  const m={'Pending':'bg-gold-100 text-gold-700','Confirmed':'bg-pine-100 text-pine-700','Packed':'bg-cream-200 text-ink-600','Shipped':'bg-pine-800 text-white','Delivered':'bg-pine-600 text-white','Cancelled':'bg-flame-100 text-flame-500'};
+  return `<span class="chip ${m[s]||'bg-cream-200'}">${s}</span>`;
+}
+function initDashCharts(){
+  if(!window.Chart)return;
+  Chart.defaults.font.family='Manrope';Chart.defaults.color='#7C8A82';
+  const md=monthlyData();
+  const ctx=$('#chart-main');if(!ctx)return;
+  if(CHARTS.main)CHARTS.main.destroy();
+  CHARTS.main=new Chart(ctx,{type:'bar',data:{labels:md.labels,datasets:[
+    {type:'line',label:'Revenue',data:md.rev,borderColor:'#2F654C',backgroundColor:'rgba(47,101,76,.14)',fill:true,tension:.42,borderWidth:2.5,pointBackgroundColor:'#F2A93B',pointBorderColor:'#26523E',pointRadius:4,yAxisID:'y'},
+    {type:'bar',label:'Orders',data:md.cnt,backgroundColor:'#F2A93B',hoverBackgroundColor:'#DB8F1F',borderRadius:7,barThickness:22,yAxisID:'y1'}]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{usePointStyle:true,boxHeight:7,font:{weight:'700'}}},tooltip:{callbacks:{label:c=>c.dataset.label==='Revenue'?' Revenue: '+fmt(c.raw):' Orders: '+c.raw}}},scales:{y:{position:'left',grid:{color:'#ECE9DF'},ticks:{callback:v=>DB.settings.currency+' '+(v>=1000?(v/1000)+'k':v)}},y1:{position:'right',grid:{drawOnChartArea:false},ticks:{precision:0}}}}});
+  const cd=catRevenue();const ctx2=$('#chart-cat');
+  if(CHARTS.cat)CHARTS.cat.destroy();
+  const palette=['#26523E','#F2A93B','#E4572E','#64997D','#B57318'];
+  CHARTS.cat=new Chart(ctx2,{type:'doughnut',data:{labels:cd.labels,datasets:[{data:cd.vals,backgroundColor:palette,borderWidth:3,borderColor:'#fff',hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.label+': '+fmt(c.raw)}}}}});
+  const total=cd.vals.reduce((a,b)=>a+b,0)||1;
+  $('#cat-legend').innerHTML=cd.labels.map((l,i)=>`<div class="flex items-center gap-2 text-[12px] font-700"><span class="w-2.5 h-2.5 rounded-full" style="background:${palette[i%5]}"></span><span class="flex-1">${l}</span><span class="text-ink-400">${Math.round(cd.vals[i]/total*100)}%</span></div>`).join('');
+}
+/* ---- products ---- */
+function renderAdminProducts(){
+  const q=STATE.adminPSearch.toLowerCase();
+  let list=DB.products.filter(p=>!q||p.title.toLowerCase().includes(q)||p.category.toLowerCase().includes(q));
+  const tabs={all:list.length,live:list.filter(p=>p.status==='active').length,pending:list.filter(p=>p.status==='pending').length,low:list.filter(p=>p.status==='active'&&p.stock<=5).length};
+  if(STATE.adminPTab==='live')list=list.filter(p=>p.status==='active');
+  if(STATE.adminPTab==='pending')list=list.filter(p=>p.status==='pending');
+  if(STATE.adminPTab==='low')list=list.filter(p=>p.status==='active'&&p.stock<=5);
+  return `
+  <div class="flex flex-wrap items-center gap-3 mb-4">
+    <div class="flex flex-nowrap bg-white border border-line rounded-lg p-1 gap-1 overflow-x-auto no-scrollbar max-w-full shrink">
+      ${['all','live','pending','low'].map(t=>`<button data-action="admin-ptab" data-tab="${t}" class="px-3.5 py-1.5 rounded-md text-[12px] font-800 capitalize transition shrink-0 whitespace-nowrap ${STATE.adminPTab===t?'bg-pine-800 text-white':'text-ink-600 hover:bg-cream-100'}">${t==='low'?'Low stock':t} (${tabs[t]})</button>`).join('')}
+    </div>
+    <input data-input="admin-search" value="${esc(STATE.adminPSearch)}" placeholder="Search products…" class="inp !w-56 max-w-full">
+    <button data-action="new-product" class="btn btn-primary ml-auto"><i class="fa-solid fa-plus"></i>Add Product</button>
+  </div>
+  <div class="card overflow-hidden">
+    <div class="overflow-x-auto"><table class="tbl">
+      <thead><tr><th>Product</th><th>Category</th><th>Sold by</th><th>Price</th><th>Stock</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+      <tbody>${list.map(p=>{
+        const v=p.vendorId!=='admin'?vendorById(p.vendorId):null;const pct=discPct(p);
+        return `<tr>
+        <td><div class="flex items-center gap-3 min-w-[220px]"><img src="${p.images[0]}" onerror="imgFail(this)" class="w-11 h-11 rounded-lg object-cover border border-line"><div><p class="font-800 leading-snug">${esc(p.title)}</p><p class="text-[10.5px] text-ink-400 font-700">${p.id} · ${p.sold} sold${p.flashSale?' · <i class="fa-solid fa-bolt text-flame-500"></i> flash':''}</p></div></div></td>
+        <td class="font-700 whitespace-nowrap">${p.category}</td>
+        <td class="font-700 whitespace-nowrap">${v?esc(v.store):'<span class="text-pine-700">Shopora Official</span>'}</td>
+        <td class="whitespace-nowrap"><span class="font-800">${fmt(effPrice(p))}</span>${pct?`<span class="text-[10.5px] text-ink-400 line-through ml-1.5">${fmt(p.price)}</span>`:''}</td>
+        <td>${p.stock<=5?`<span class="chip ${p.stock===0?'bg-flame-500 text-white':'bg-gold-100 text-gold-700'}"><i class="fa-solid fa-triangle-exclamation"></i>${p.stock}</span>`:`<span class="font-800">${p.stock}</span>`}</td>
+        <td>${p.status==='active'?'<span class="chip bg-pine-100 text-pine-700">Live</span>':p.status==='pending'?'<span class="chip bg-gold-100 text-gold-700">Pending</span>':'<span class="chip bg-flame-100 text-flame-500">Rejected</span>'}</td>
+        <td><div class="flex justify-end gap-1.5">
+          ${p.status==='pending'?`<button data-action="approve-product" data-id="${p.id}" class="btn btn-primary btn-sm" title="Approve"><i class="fa-solid fa-check"></i></button><button data-action="reject-product" data-id="${p.id}" class="btn btn-outline btn-sm" title="Reject"><i class="fa-solid fa-xmark"></i></button>`:''}
+          <button data-action="edit-product" data-id="${p.id}" class="btn btn-outline btn-sm" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+          <button data-action="delete-product" data-id="${p.id}" class="btn btn-outline btn-sm hover:!border-flame-500 hover:!text-flame-500" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+        </div></td></tr>`;}).join('')||'<tr><td colspan="7" class="text-center text-ink-400 font-600 py-10">No products match this view.</td></tr>'}</tbody>
+    </table></div>
+  </div>`;
+}
+/* ---- product form ---- */
+function openProductForm(id){
+  const p=id?byId(id):null;
+  $('#pf-heading').innerHTML='<i class="fa-solid fa-box-open text-pine-600 mr-2"></i>'+(p?'Edit Product':'Add Product');
+  $('#pf-save-label').textContent=p?'Save Changes':(SESSION&&SESSION.role==='vendor'?'Submit for Approval':'Save Product');
+  $('#pf-id').value=p?p.id:'';
+  $('#pf-title').value=p?p.title:'';
+  $('#pf-cat').innerHTML=(DB.categories||CATS).map(c=>`<option>${esc(c.name)}</option>`).join('');
+  $('#pf-cat').value=p?p.category:((DB.categories&&DB.categories[0])?DB.categories[0].name:'Electronics');
+  $('#pf-price').value=p?p.price:'';
+  $('#pf-discount').value=p&&p.discountPrice?p.discountPrice:'';
+  $('#pf-stock').value=p?p.stock:'';
+  $('#pf-flash').checked=p?p.flashSale:false;
+  $('#pf-image-url').value=p&&!p.images[0].startsWith('data:')?p.images[0]:'';
+  $('#pf-image-file').value='';
+  $('#pf-preview').src=p?p.images[0]:FALLBACK_IMG;
+  $('#pf-desc').value=p?p.description:'';
+  const isVendor=SESSION&&SESSION.role==='vendor';
+  $('#pf-vendor-wrap').style.display=isVendor?'none':'';
+  if(!isVendor){
+    $('#pf-vendor').innerHTML=`<option value="admin">Shopora Official (store-owned)</option>`+DB.vendors.filter(v=>v.status==='approved').map(v=>`<option value="${v.id}">${esc(v.store)}</option>`).join('');
+    $('#pf-vendor').value=p?p.vendorId:'admin';
+  }
+  openModal('modal-product-form');
+}
+function handleProductForm(e){
+  e.preventDefault();
+  const id=$('#pf-id').value;
+  const finish=imgSrc=>{
+    const data={
+      title:$('#pf-title').value.trim(),category:$('#pf-cat').value,
+      price:Math.max(1,parseInt($('#pf-price').value)||0),
+      discountPrice:parseInt($('#pf-discount').value)||0,
+      stock:Math.max(0,parseInt($('#pf-stock').value)||0),
+      description:$('#pf-desc').value.trim(),flashSale:$('#pf-flash').checked,
+      images:[imgSrc||FALLBACK_IMG]
+    };
+    if(data.discountPrice>=data.price)data.discountPrice=0;
+    const isVendor=SESSION&&SESSION.role==='vendor';
+    if(id){
+      const p=byId(id);Object.assign(p,data);
+      if(isVendor){p.status='pending';toast('Changes submitted — pending admin approval.','info');}
+      else toast('Product updated.','success');
+    }else{
+      if(!data.category)data.category='Electronics';
+      const np={id:'P'+Date.now(),...data,rating:0,ratingCount:0,sold:0,createdAt:Date.now(),
+        vendorId:isVendor?SESSION.vendorId:$('#pf-vendor').value,
+        status:isVendor?'pending':'active',
+        sizes:data.category==='Fashion'?['S','M','L','XL']:null,colors:null};
+      DB.products.push(np);
+      toast(isVendor?'Product submitted for admin approval!':'Product published to storefront.','success');
+    }
+    saveDB();closeModal('modal-product-form');renderAll();
+  };
+  const file=$('#pf-image-file').files[0];
+  if(file){
+    if(file.size>1500000){toast('Image too large — please use a file under 1.5 MB.','warn');return;}
+    const r=new FileReader();r.onload=ev=>finish(ev.target.result);r.readAsDataURL(file);
+  }else{
+    const existing=id?byId(id):null;
+    finish($('#pf-image-url').value.trim()||(existing?existing.images[0]:FALLBACK_IMG));
+  }
+}
+/* ---- orders ---- */
+function renderAdminOrders(){
+  let list=DB.orders;
+  if(STATE.adminOFilter!=='All')list=list.filter(o=>o.status===STATE.adminOFilter);
+  return `
+  <div class="flex flex-wrap items-center gap-3 mb-4">
+    <p class="text-[13px] font-700 text-ink-600"><b class="text-pine-900">${list.length}</b> order(s) ${STATE.adminOFilter!=='All'?'· status: '+STATE.adminOFilter:'· all statuses'}</p>
+    <select data-change="order-filter" class="inp !w-44 ml-auto">
+      ${['All',...FLOW,'Cancelled'].map(s=>`<option ${STATE.adminOFilter===s?'selected':''}>${s}</option>`).join('')}
+    </select>
+  </div>
+  <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="tbl">
+    <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Payment</th><th>Total</th><th>Vendor ready</th><th>Status</th><th class="text-right">Invoice</th></tr></thead>
+    <tbody>${list.map(o=>{
+      const readyVendors=[...new Set(o.items.map(i=>i.vendorId))].filter(v=>o.readyFlags[v]&&v!=='admin');
+      return `<tr>
+      <td><p class="font-800 text-pine-800">${o.id}</p><p class="text-[10.5px] text-ink-400 font-600">${fmtDate(o.createdAt)}</p></td>
+      <td class="min-w-[150px]"><p class="font-700">${esc(o.customer.name)}</p><p class="text-[11px] text-ink-400 font-600">${esc(o.customer.phone)} · ${esc(o.customer.city)}</p></td>
+      <td><p class="font-700">${o.items.reduce((a,i)=>a+i.qty,0)} item(s)</p>${o.couponCode?`<span class="chip bg-gold-100 text-gold-700 mt-1"><i class="fa-solid fa-ticket"></i>${esc(o.couponCode)}</span>`:''}</td>
+      <td class="font-700 whitespace-nowrap text-[12px]">${PAY_LABEL[o.payment]||o.payment}</td>
+      <td class="font-800 whitespace-nowrap">${fmt(o.total)}</td>
+      <td>${readyVendors.length?readyVendors.map(v=>{const vd=vendorById(v);return `<span class="chip bg-pine-100 text-pine-700 mr-1">${vd?esc(vd.store.split(' ')[0]):'Vendor'} ready</span>`;}).join(''):'<span class="text-[11px] text-ink-400 font-600">—</span>'}</td>
+      <td><select data-change="order-status" data-id="${o.id}" class="inp inp-sm !w-32">${['Pending','Confirmed','Packed','Shipped','Delivered','Cancelled'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+      <td class="text-right"><button data-action="print-invoice" data-id="${o.id}" class="btn btn-outline btn-sm" title="Print A4 invoice"><i class="fa-solid fa-file-invoice"></i><span class="hidden xl:inline">Print</span></button></td>
+      </tr>`;}).join('')||'<tr><td colspan="8" class="text-center text-ink-400 font-600 py-10">No orders in this status.</td></tr>'}
+    </tbody></table></div></div>`;
+}
+function setOrderStatus(id,status){
+  const o=DB.orders.find(o=>o.id===id);if(!o)return;
+  if(o.status===status)return;
+  o.status=status;o.history.push({status,at:Date.now()});saveDB();
+  toast('Order '+id+' → '+status+'. Customer tracking updated live.','success');
+  renderAdminTab();
+}
+/* ---- vendors ---- */
+function vendorStats(vid){
+  let gross=0,units=0;
+  DB.orders.forEach(o=>{if(o.status==='Cancelled')return;o.items.forEach(i=>{if(i.vendorId===vid){gross+=i.price*i.qty;units+=i.qty;}});});
+  return {gross,units};
+}
+function renderAdminVendors(){
+  const pend=DB.vendors.filter(v=>v.status==='pending');
+  const pendP=DB.products.filter(p=>p.status==='pending');
+  return `
+  ${pend.length?`<div class="card p-4 sm:p-5 mb-4 !border-gold-500/50 bg-gold-100/40 overflow-hidden min-w-0">
+    <h3 class="font-display font-bold text-pine-950 mb-3"><i class="fa-solid fa-user-clock text-gold-600 mr-1.5"></i>New Seller Registrations (${pend.length})</h3>
+    <div class="grid md:grid-cols-2 gap-3">${pend.map(v=>`
+      <div class="bg-white rounded-xl border border-line p-4 flex items-start gap-3">
+        <span class="w-10 h-10 rounded-xl bg-flame-100 text-flame-500 flex items-center justify-center"><i class="fa-solid fa-store"></i></span>
+        <div class="flex-1 min-w-0"><p class="font-800">${esc(v.store)}</p><p class="text-[11.5px] text-ink-400 font-600">${esc(v.owner)} · ${esc(v.email)}</p><p class="text-[10.5px] text-ink-400 font-700 mt-0.5">Applied ${timeAgo(v.joined)} · commission ${v.commission}%</p></div>
+        <div class="flex gap-1.5 shrink-0 flex-wrap justify-end"><button data-action="approve-vendor" data-id="${v.id}" class="btn btn-primary btn-sm"><i class="fa-solid fa-check"></i>Approve</button><button data-action="reject-vendor" data-id="${v.id}" class="btn btn-outline btn-sm"><i class="fa-solid fa-xmark"></i></button></div>
+      </div>`).join('')}</div></div>`:''}
+  ${pendP.length?`<div class="card p-4 sm:p-5 mb-4 overflow-hidden min-w-0">
+    <h3 class="font-display font-bold text-pine-950 mb-3 truncate"><i class="fa-solid fa-box-open text-pine-600 mr-1.5"></i>Vendor Products Awaiting Approval (${pendP.length})</h3>
+    <div class="overflow-x-auto"><table class="tbl"><thead><tr><th>Product</th><th>Vendor</th><th>Price</th><th>Stock</th><th class="text-right">Decision</th></tr></thead><tbody>
+    ${pendP.map(p=>{const v=vendorById(p.vendorId);return `<tr>
+      <td><div class="flex items-center gap-3 min-w-[220px]"><img src="${p.images[0]}" onerror="imgFail(this)" class="w-10 h-10 rounded-lg object-cover border border-line"><p class="font-800">${esc(p.title)}</p></div></td>
+      <td class="font-700">${v?esc(v.store):'—'}</td><td class="font-800">${fmt(effPrice(p))}</td><td>${p.stock}</td>
+      <td class="text-right"><button data-action="approve-product" data-id="${p.id}" class="btn btn-primary btn-sm mr-1.5"><i class="fa-solid fa-check"></i>Approve &amp; publish</button><button data-action="reject-product" data-id="${p.id}" class="btn btn-outline btn-sm"><i class="fa-solid fa-xmark"></i>Reject</button></td></tr>`;}).join('')}
+    </tbody></table></div></div>`:''}
+  <div class="card p-4 sm:p-5 overflow-hidden min-w-0">
+    <h3 class="font-display font-bold text-pine-950 mb-1 truncate">All Vendors &amp; Commission Summary</h3>
+    <p class="text-[11.5px] text-ink-400 font-700 mb-4">Platform fee = gross sales × commission rate</p>
+    <div class="overflow-x-auto"><table class="tbl">
+      <thead><tr><th>Vendor</th><th>Status</th><th>Products</th><th>Units sold</th><th>Gross sales</th><th>Commission</th><th>Vendor earnings</th><th class="text-right">Actions</th></tr></thead>
+      <tbody>${DB.vendors.map(v=>{
+        const st=vendorStats(v.id);const fee=Math.round(st.gross*v.commission/100);
+        return `<tr>
+        <td class="min-w-[180px]"><p class="font-800">${esc(v.store)}</p><p class="text-[11px] text-ink-400 font-600">${esc(v.email)} · since ${fmtDate(v.joined)}</p></td>
+        <td>${v.status==='approved'?'<span class="chip bg-pine-100 text-pine-700">Approved</span>':v.status==='pending'?'<span class="chip bg-gold-100 text-gold-700">Pending</span>':'<span class="chip bg-flame-100 text-flame-500">Rejected</span>'}</td>
+        <td class="font-700">${DB.products.filter(p=>p.vendorId===v.id).length}</td>
+        <td class="font-700">${st.units}</td>
+        <td class="font-800">${fmt(st.gross)}</td>
+        <td class="font-700 text-pine-700">${v.commission}% · ${fmt(fee)}</td>
+        <td class="font-800">${fmt(st.gross-fee)}</td>
+        <td class="text-right whitespace-nowrap">${v.status==='pending'?`<button data-action="approve-vendor" data-id="${v.id}" class="btn btn-primary btn-sm">Approve</button>`:`<button data-action="${v.status==='approved'?'reject-vendor':'approve-vendor'}" data-id="${v.id}" class="btn btn-outline btn-sm">${v.status==='approved'?'Suspend':'Re-approve'}</button>`}</td>
+        </tr>`;}).join('')}</tbody></table></div>
+  </div>`;
+}
+/* ---- marketing ---- */
+function renderMarketing(){
+  return `
+  <div class="grid xl:grid-cols-2 gap-4">
+    <div class="card p-4 sm:p-5 overflow-hidden min-w-0">
+      <div class="flex items-center justify-between gap-2 mb-4 min-w-0"><div class="min-w-0"><h3 class="font-display font-bold text-pine-950 truncate">Promo Discount Codes</h3><p class="text-[11.5px] text-ink-400 font-700 truncate">Customers apply these in the cart drawer</p></div><button data-action="new-coupon" class="btn btn-primary btn-sm shrink-0"><i class="fa-solid fa-plus"></i>New</button></div>
+      <div class="overflow-x-auto"><table class="tbl"><thead><tr><th>Code</th><th>Discount</th><th>Expires</th><th>Status</th><th class="text-right">Actions</th></tr></thead><tbody>
+      ${DB.coupons.map(c=>{const exp=c.expiry&&new Date(c.expiry+'T23:59:59')<new Date();return `<tr>
+        <td class="font-display font-bold tracking-wider text-pine-800">${esc(c.code)}</td>
+        <td class="font-800">${c.percent}% off</td>
+        <td class="font-600 text-ink-600">${c.expiry?fmtDate(new Date(c.expiry).getTime()):'—'}</td>
+        <td>${!c.active?'<span class="chip bg-cream-200 text-ink-400">Disabled</span>':exp?'<span class="chip bg-flame-100 text-flame-500">Expired</span>':'<span class="chip bg-pine-100 text-pine-700">Active</span>'}</td>
+        <td class="text-right whitespace-nowrap">
+          <button data-action="toggle-coupon" data-id="${c.id}" class="btn btn-outline btn-sm mr-1" title="Enable/Disable"><i class="fa-solid fa-${c.active?'pause':'play'}"></i></button>
+          <button data-action="edit-coupon" data-id="${c.id}" class="btn btn-outline btn-sm mr-1" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+          <button data-action="delete-coupon" data-id="${c.id}" class="btn btn-outline btn-sm hover:!border-flame-500 hover:!text-flame-500" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+        </td></tr>`;}).join('')}</tbody></table></div>
+    </div>
+    <div class="card p-4 sm:p-5 overflow-hidden min-w-0">
+      <div class="flex items-center justify-between gap-2 mb-4 min-w-0"><div class="min-w-0"><h3 class="font-display font-bold text-pine-950 truncate">Hero Banner Manager</h3><p class="text-[11.5px] text-ink-400 font-700 truncate">Edits reflect instantly on the storefront slider</p></div><button data-action="new-banner" class="btn btn-primary btn-sm shrink-0"><i class="fa-solid fa-plus"></i>New</button></div>
+      <div class="space-y-3">${DB.banners.map(b=>`
+        <div class="flex flex-wrap items-center gap-x-3.5 gap-y-2.5 border border-line rounded-xl p-3 bg-cream-50">
+          <img src="${b.img}" onerror="imgFail(this)" class="w-20 h-14 rounded-lg object-cover border border-line shrink-0">
+          <div class="flex-1 min-w-[9rem]">
+            <p class="text-[10px] font-800 uppercase tracking-wider text-gold-600">${esc(b.kicker||'Banner')}</p>
+            <p class="font-800 text-[13.5px] truncate">${esc(b.title)}</p>
+            <p class="text-[11px] text-ink-400 font-600 truncate">${esc(b.sub||'')}</p>
+          </div>
+          <span class="chip ${b.active?'bg-pine-100 text-pine-700':'bg-cream-200 text-ink-400'}">${b.active?'Live':'Hidden'}</span>
+          <div class="flex gap-1.5 shrink-0 ml-auto">
+            <button data-action="toggle-banner" data-id="${b.id}" class="btn btn-outline btn-sm" title="Show/Hide"><i class="fa-solid fa-${b.active?'eye-slash':'eye'}"></i></button>
+            <button data-action="edit-banner" data-id="${b.id}" class="btn btn-outline btn-sm" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+            <button data-action="delete-banner" data-id="${b.id}" class="btn btn-outline btn-sm hover:!border-flame-500 hover:!text-flame-500" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+          </div>
+        </div>`).join('')||'<p class="text-[12.5px] text-ink-400 font-600 text-center py-6">No banners yet — create your first hero slide.</p>'}
+      </div>
+    </div>
+  </div>`;
+}
+/* ---- settings ---- */
+function renderSettings(){
+  const s=DB.settings;
+  return `
+  <div class="grid xl:grid-cols-2 gap-4">
+    <div class="card p-5 sm:p-6 overflow-hidden min-w-0">
+      <h3 class="font-display font-bold text-pine-950 mb-4 truncate"><i class="fa-solid fa-store text-pine-600 mr-2"></i>Store Configuration</h3>
+      <form id="form-settings" class="space-y-4">
+        <div><label class="lbl">Store name</label><input id="set-name" class="inp" value="${esc(s.storeName)}" required></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div><label class="lbl">Currency</label><select id="set-currency" class="inp">${['Rs.','PKR','$','€','£','AED'].map(c=>`<option ${s.currency===c?'selected':''}>${c}</option>`).join('')}</select></div>
+          <div><label class="lbl">Delivery fee</label><input id="set-fee" type="number" min="0" class="inp" value="${s.deliveryFee}"></div>
+          <div><label class="lbl">Free over</label><input id="set-free" type="number" min="0" class="inp" value="${s.freeShipOver}"></div>
+        </div>
+        <button class="btn btn-primary w-full sm:w-auto"><i class="fa-solid fa-floppy-disk"></i>Save Settings</button>
+      </form>
+    </div>
+    <div class="card p-5 sm:p-6 overflow-hidden min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1 min-w-0">
+        <h3 class="font-display font-bold text-pine-950 truncate min-w-0"><i class="fa-solid fa-database text-pine-600 mr-2"></i>Persistent Database &amp; Backup</h3>
+        <span class="chip bg-pine-700 text-white"><span class="w-1.5 h-1.5 rounded-full bg-pine-300 pulse-dot"></span>Permanent Local DB Active</span>
+      </div>
+      <p class="text-[12px] text-ink-400 font-600 mb-3">Every product, category, order, vendor, coupon, banner and setting is written instantly to <b class="text-pine-800">IndexedDB</b> and mirrored to LocalStorage. User data is never overwritten on reload — the starter catalogue is seeded once, on the very first run only.</p>
+      <div class="rounded-lg bg-cream-100 border border-line px-3.5 py-2.5 mb-5 flex flex-wrap gap-x-5 gap-y-1 text-[11.5px] font-700 text-ink-600">
+        <span><i class="fa-solid fa-microchip text-pine-600 mr-1.5"></i>Engine: <b id="engine-name">${esc(window.__engine||'—')}</b></span>
+        <span><i class="fa-regular fa-clock text-pine-600 mr-1.5"></i>Last saved: <b id="ls-last-saved">${window.__lastSaved?new Date(window.__lastSaved).toLocaleTimeString():'—'}</b></span>
+        <span><i class="fa-solid fa-lock text-pine-600 mr-1.5"></i>First-run seed: <b>${localStorage.getItem('shopora_initialized_v1')?'done — locked':'pending'}</b></span>
+      </div>
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-3 border border-line rounded-xl p-3 sm:p-3.5">
+          <span class="w-10 h-10 rounded-lg bg-pine-100 text-pine-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-export"></i></span>
+          <div class="flex-1 min-w-[9rem]"><p class="text-[13px] font-800">Export JSON Backup</p><p class="text-[11px] text-ink-400 font-600">Download the entire database as a .json file.</p></div>
+          <button data-action="export-data" class="btn btn-primary btn-sm ml-auto">Export</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 border border-line rounded-xl p-3 sm:p-3.5">
+          <span class="w-10 h-10 rounded-lg bg-gold-100 text-gold-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-import"></i></span>
+          <div class="flex-1 min-w-[9rem]"><p class="text-[13px] font-800">Import JSON Restore</p><p class="text-[11px] text-ink-400 font-600">Replace the current database from a backup file.</p></div>
+          <input type="file" id="import-file" accept=".json,application/json" class="hidden">
+          <button data-action="import-data" class="btn btn-gold btn-sm ml-auto">Import</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 border border-flame-500/40 bg-flame-100/40 rounded-xl p-3 sm:p-3.5">
+          <span class="w-10 h-10 rounded-lg bg-flame-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-trash-can"></i></span>
+          <div class="flex-1 min-w-[9rem]"><p class="text-[13px] font-800">Clear All Data</p><p class="text-[11px] text-ink-600 font-600">Permanently erase every record from IndexedDB &amp; LocalStorage.</p></div>
+          <button data-action="clear-all-data" class="btn btn-danger btn-sm ml-auto">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function saveSettings(e){
+  e.preventDefault();
+  DB.settings.storeName=$('#set-name').value.trim()||'Shopora';
+  DB.settings.currency=$('#set-currency').value;
+  DB.settings.deliveryFee=Math.max(0,parseInt($('#set-fee').value)||0);
+  DB.settings.freeShipOver=Math.max(0,parseInt($('#set-free').value)||0);
+  saveDB();renderAll();toast('Store settings saved — applied across all portals.','success');
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=(DB.settings.storeName||'shopora').toLowerCase()+'-backup-'+iso(Date.now())+'.json';a.click();URL.revokeObjectURL(a.href);
+  toast('Backup exported as JSON.','success');
+}
+function importData(file){
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const d=JSON.parse(ev.target.result);
+      if(!d||!d.settings||!Array.isArray(d.products)||!Array.isArray(d.orders))throw new Error('bad');
+      if(!Array.isArray(d.categories)||!d.categories.length)d.categories=JSON.parse(JSON.stringify(CATS));
+      if(!Array.isArray(d.users)||!d.users.length)d.users=[defaultAdmin()];
+      ['vendors','coupons','banners'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[];});
+      DB=d;saveDB();renderAll();toast('Backup restored — database replaced from file and saved to IndexedDB.','success');
+    }catch(err){toast('Invalid backup file — import aborted.','error');}
+  };
+  r.readAsText(file);
+}
+function clearAllData(){
+  askConfirm('Clear all data?','This permanently erases every product, order, vendor, coupon, banner and setting from IndexedDB and LocalStorage. Export a backup first if you might need it.',()=>{
+    DB=emptyDB();saveDB();
+    CART=[];APPLIED_COUPON='';saveCart();
+    WISH=[];saveWish();renderBadges();
+    renderAll();
+    toast('All data cleared — the permanent database is now empty.','warn');
+  });
+}
+
+/* ══════════ INVOICE (A4 print) ══════════ */
+function barcodeBars(str){
+  let out='',dark=true;
+  for(const ch of (str||'').toUpperCase()){const c=ch.charCodeAt(0);
+    for(let b=0;b<4;b++){const w=((c>>(b*2))&3)+1;out+='<i style="display:inline-block;width:'+(w*1.6)+'px;height:46px;background:'+(dark?'#132219':'transparent')+'"></i>';dark=!dark;}}
+  return out;
+}
+function qrSVG(text){
+  const n=21,cs=5,q=2,S=(n+q*2)*cs;
+  const hash=s=>{let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0;}return x;};
+  let cells='';
+  const inF=(r,c)=>(r<8&&c<8)||(r<8&&c>=n-8)||(r>=n-8&&c<8);
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(inF(r,c))continue;if(hash(text+'|'+r+'x'+c)%2===0)cells+='<rect x="'+((c+q)*cs)+'" y="'+((r+q)*cs)+'" width="'+cs+'" height="'+cs+'"/>';}
+  const F=(r,c)=>'<rect x="'+((c+q)*cs+cs)+'" y="'+((r+q)*cs+cs)+'" width="'+(5*cs)+'" height="'+(5*cs)+'" fill="none" stroke="#132219" stroke-width="'+cs+'"/><rect x="'+((c+q+2)*cs)+'" y="'+((r+q+2)*cs)+'" width="'+cs+'" height="'+cs+'"/>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+S+' '+S+'" width="104" height="104" fill="#132219">'+cells+F(0,0)+F(0,n-7)+F(n-7,0)+'</svg>';
+}
+function printInvoice(id){
+  const o=DB.orders.find(o=>o.id===id);if(!o)return;
+  const s=DB.settings;
+  const rows=o.items.map(i=>'<tr><td>'+esc(i.title)+(i.size?' <span style="color:#8a968e">('+esc(i.size)+')</span>':'')+'</td><td style="text-align:center">'+i.qty+'</td><td style="text-align:right">'+fmt(i.price)+'</td><td style="text-align:right;font-weight:700">'+fmt(i.price*i.qty)+'</td></tr>').join('');
+  const html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Invoice '+o.id+'</title><style>'+
+    '@page{size:A4;margin:16mm} *{box-sizing:border-box;margin:0;font-family:"Segoe UI",Arial,sans-serif}'+
+    'body{color:#17251F;padding:6mm}'+
+    '.head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #16332A;padding-bottom:18px}'+
+    '.logo{display:flex;gap:12px;align-items:center}.logo .mark{width:52px;height:52px;background:#16332A;color:#F2A93B;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}'+
+    '.logo h1{font-size:26px;color:#16332A;letter-spacing:-.5px}.logo p{font-size:11px;color:#7C8A82;letter-spacing:2px;text-transform:uppercase}'+
+    '.inv{text-align:right}.inv h2{font-size:20px;color:#16332A}.inv .no{font-size:15px;font-weight:800;color:#B57318;margin-top:4px}.inv p{font-size:11.5px;color:#4A5A52;margin-top:3px}'+
+    '.meta{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}.box{flex:1;min-width:min(250px,100%);border:1px solid #E4E1D6;border-radius:10px;padding:14px}.box h3{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#7C8A82;margin-bottom:7px}.box p{font-size:12.5px;line-height:1.55}'+
+    'table{width:100%;border-collapse:collapse;margin-top:6px}th{background:#16332A;color:#fff;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;padding:9px 12px;text-align:left}'+
+    'th:nth-child(2),td:nth-child(2){text-align:center}th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){text-align:right}'+
+    'td{padding:10px 12px;border-bottom:1px solid #ECE9DF;font-size:12.5px}'+
+    '.totals{display:flex;justify-content:flex-end;margin-top:14px}.totals table{width:300px}td{border:none;padding:5px 12px}.grand td{border-top:2px solid #16332A;font-size:15px;font-weight:800;padding-top:9px}'+
+    '.foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end;margin-top:30px;border-top:1px dashed #c9c4b6;padding-top:18px}'+
+    '.bars{letter-spacing:0;line-height:0}.bars span{font-size:11px;letter-spacing:3px;display:block;margin-top:5px;color:#17251F;font-weight:700}'+
+    '.thanks{font-size:12px;color:#4A5A52}.thanks b{color:#16332A;font-size:13px;display:block;margin-bottom:3px}'+
+    '.stamp{display:inline-block;border:2px solid '+(o.status==='Cancelled'?'#C74624':'#26523E')+';color:'+(o.status==='Cancelled'?'#C74624':'#26523E')+';padding:4px 14px;border-radius:6px;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:11px;transform:rotate(-4deg);margin-left:10px}'+
+    '@media(max-width:560px){.head{flex-direction:column}.inv{text-align:left}.totals table{width:100%}}@media print{body{padding:0}}</style></head><body>'+
+    '<div class="head"><div class="logo"><div class="mark">S</div><div><h1>'+esc(s.storeName)+'</h1><p>Multi-Portal Commerce</p></div></div>'+
+    '<div class="inv"><h2>TAX INVOICE<span class="stamp">'+o.status+'</span></h2><div class="no">'+o.id+'</div><p>Issued: '+fmtDate(Date.now())+' · Ordered: '+fmtDate(o.createdAt)+'</p></div></div>'+
+    '<div class="meta"><div class="box"><h3>Billed &amp; shipped to</h3><p><b>'+esc(o.customer.name)+'</b><br>'+esc(o.customer.address)+'<br>'+esc(o.customer.city)+' · '+esc(o.customer.phone)+'</p></div>'+
+    '<div class="box"><h3>Payment</h3><p>'+(PAY_LABEL[o.payment]||o.payment)+'<br>'+(o.couponCode?'Coupon applied: <b>'+esc(o.couponCode)+'</b>':'No coupon used')+'</p></div></div>'+
+    '<table><thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div class="totals"><table><tr><td>Subtotal</td><td style="text-align:right">'+fmt(o.subtotal)+'</td></tr>'+
+    (o.discount?'<tr><td>Discount</td><td style="text-align:right;color:#26523E">− '+fmt(o.discount)+'</td></tr>':'')+
+    '<tr><td>Delivery</td><td style="text-align:right">'+(o.delivery?fmt(o.delivery):'FREE')+'</td></tr>'+
+    '<tr class="grand"><td>Grand Total</td><td style="text-align:right">'+fmt(o.total)+'</td></tr></table></div>'+
+    '<div class="foot"><div class="thanks"><b>Thank you for shopping with '+esc(s.storeName)+'!</b>Track this order anytime at the storefront using '+o.id+' or phone '+esc(o.customer.phone)+'.<br>Shopora HQ, 12-C Commercial Lane, Gulberg III, Lahore · care@shopora.demo</div>'+
+    '<div style="text-align:center">'+qrSVG(o.id)+'</div>'+
+    '<div class="bars"><div>'+barcodeBars(o.id)+'</div><span>'+o.id+'</span></div></div>'+
+    '</body></html>';
+  const w=window.open('','_blank','width=860,height=1100');
+  if(!w){toast('Popup blocked — allow popups to print invoices.','error');return;}
+  w.document.write(html);w.document.close();w.focus();
+  setTimeout(()=>w.print(),450);
+  toast('A4 invoice generated for '+o.id+'.','info');
+}
+
+/* ══════════ VENDOR PORTAL ══════════ */
+const VENDOR_TITLES={vdash:'My Dashboard',vproducts:'My Products',vorders:'Vendor Orders'};
+function myVendor(){return vendorById(SESSION.vendorId);}
+function vendorOrders(vid){return DB.orders.filter(o=>o.items.some(i=>i.vendorId===vid));}
+function renderVendor(){
+  if(!SESSION||SESSION.role!=='vendor')return;
+  const v=myVendor();if(!v){logout();return;}
+  $('#vendor-store-name').textContent=v.store;
+  $('#vendor-user-chip').innerHTML=`<span class="w-8 h-8 rounded-full bg-flame-500 text-white text-[11px] font-800 flex items-center justify-center">${v.store.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</span><span class="hidden sm:block text-[12.5px] font-800">${esc(v.store)}</span>`;
+  renderVendorTab();
+}
+function setVendorTab(tab){
+  STATE.vendorTab=tab;
+  $$('#vendor-sidebar .snav[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  $('#vendor-title').textContent=VENDOR_TITLES[tab]||'Dashboard';
+  $('#vendor-sidebar').classList.add('-translate-x-full');$('#vendor-backdrop').classList.add('hidden');
+  renderVendorTab();
+}
+function renderVendorTab(){
+  const box=$('#vendor-content');
+  const r={vdash:renderVendorDash,vproducts:renderVendorProducts,vorders:renderVendorOrders}[STATE.vendorTab]||renderVendorDash;
+  box.innerHTML=r();
+  if(STATE.vendorTab==='vdash')initVendorChart();
+}
+function renderVendorDash(){
+  const vid=SESSION.vendorId,v=myVendor(),st=vendorStats(vid);
+  const mine=DB.products.filter(p=>p.vendorId===vid);
+  const orders=vendorOrders(vid);
+  const myAmount=o=>o.items.filter(i=>i.vendorId===vid).reduce((a,i)=>a+i.price*i.qty,0);
+  const fee=Math.round(st.gross*v.commission/100);
+  const pending=orders.filter(o=>!['Delivered','Cancelled'].includes(o.status)&&!o.readyFlags[vid]).length;
+  return `
+  <div class="card p-5 mb-4 flex flex-wrap items-center gap-4 !bg-pine-950 !border-pine-950 relative overflow-hidden">
+    <div class="absolute inset-0 hero-dots opacity-30"></div>
+    <div class="relative"><p class="text-[10px] uppercase tracking-[.18em] text-pine-300 font-800">Seller account</p>
+    <p class="font-display text-xl font-bold text-white">${esc(v.store)} <span class="chip ${v.status==='approved'?'bg-pine-500 text-white':'bg-gold-500 text-pine-950'} ml-1">${v.status}</span></p>
+    <p class="text-[12px] text-pine-200 font-600 mt-0.5">Commission rate ${v.commission}% · member since ${fmtDate(v.joined)}</p></div>
+    <button data-action="new-product" class="btn btn-gold ml-auto relative"><i class="fa-solid fa-plus"></i>Add Product</button>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 min-w-0 max-w-full">
+    ${kpi('fa-sack-dollar','Gross Sales',fmt(st.gross),'lifetime','bg-gold-100 text-gold-700')}
+    ${kpi('fa-hand-holding-dollar','Net Earnings',fmt(st.gross-fee),'after '+v.commission+'% fee','bg-pine-100 text-pine-700')}
+    ${kpi('fa-boxes-stacked','Units Sold',st.units,mine.length+' live products','bg-pine-100 text-pine-700')}
+    ${kpi('fa-clock','Pending Fulfilment',pending,'awaiting ready-to-ship','bg-flame-100 text-flame-500','vendor-tab','vorders')}
+  </div>
+  <div class="grid xl:grid-cols-3 gap-4 mt-4">
+    <div class="card p-4 sm:p-5 xl:col-span-2 overflow-hidden min-w-0">
+      <h3 class="font-display font-bold text-pine-950 mb-1 truncate">Units Sold per Product</h3>
+      <p class="text-[11.5px] text-ink-400 font-700 mb-4">Top 6 of your catalogue</p>
+      <div class="h-64"><canvas id="chart-vendor"></canvas></div>
+    </div>
+    <div class="card p-4 sm:p-5 overflow-hidden min-w-0">
+      <h3 class="font-display font-bold text-pine-950 mb-3 truncate">Orders With My Items</h3>
+      ${orders.length?orders.slice(0,6).map(o=>`
+        <div class="flex items-center gap-3 py-2.5 border-b border-cream-200 last:border-0">
+          <span class="w-9 h-9 rounded-lg ${o.readyFlags[vid]?'bg-pine-100 text-pine-700':'bg-gold-100 text-gold-700'} flex items-center justify-center shrink-0"><i class="fa-solid ${o.readyFlags[vid]?'fa-check':'fa-box'}"></i></span>
+          <div class="flex-1 min-w-0"><p class="text-[12.5px] font-800 truncate">${o.id} <span class="text-ink-400 font-600">· ${esc(o.customer.city)}</span></p><p class="text-[10.5px] text-ink-400 font-700 truncate">${fmtDate(o.createdAt)} · ${statusText(o.status)}</p></div>
+          <span class="font-800 text-[12.5px] whitespace-nowrap shrink-0">${fmt(myAmount(o))}</span>
+        </div>`).join(''):'<p class="text-[12.5px] text-ink-400 font-600 text-center py-8">No orders yet — your products will appear here when customers buy them.</p>'}
+    </div>
+  </div>`;
+}
+const statusText=s=>s;
+function initVendorChart(){
+  if(!window.Chart)return;
+  const vid=SESSION.vendorId;
+  const mine=DB.products.filter(p=>p.vendorId===vid).sort((a,b)=>b.sold-a.sold).slice(0,6);
+  const ctx=$('#chart-vendor');if(!ctx)return;
+  if(CHARTS.vendor)CHARTS.vendor.destroy();
+  CHARTS.vendor=new Chart(ctx,{type:'bar',data:{labels:mine.map(p=>p.title.length>16?p.title.slice(0,16)+'…':p.title),datasets:[{label:'Units sold',data:mine.map(p=>p.sold),backgroundColor:'#26523E',hoverBackgroundColor:'#F2A93B',borderRadius:8,barThickness:26}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'#ECE9DF'},ticks:{precision:0}},y:{grid:{display:false}}}}});
+}
+function renderVendorProducts(){
+  const mine=DB.products.filter(p=>p.vendorId===SESSION.vendorId);
+  return `
+  <div class="flex items-center gap-3 mb-4">
+    <p class="text-[13px] font-700 text-ink-600"><b class="text-pine-900">${mine.length}</b> product(s) in your catalogue</p>
+    <button data-action="new-product" class="btn btn-primary ml-auto"><i class="fa-solid fa-plus"></i>Add Product</button>
+  </div>
+  <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="tbl">
+    <thead><tr><th>Product</th><th>Price</th><th>Stock (editable)</th><th>Sold</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+    <tbody>${mine.map(p=>`<tr>
+      <td><div class="flex items-center gap-3 min-w-[230px]"><img src="${p.images[0]}" onerror="imgFail(this)" class="w-11 h-11 rounded-lg object-cover border border-line"><div><p class="font-800 leading-snug">${esc(p.title)}</p><p class="text-[10.5px] text-ink-400 font-700">${p.category} · added ${fmtDate(p.createdAt)}</p></div></div></td>
+      <td class="whitespace-nowrap"><span class="font-800">${fmt(effPrice(p))}</span>${discPct(p)?`<span class="chip bg-flame-100 text-flame-500 ml-1.5">-${discPct(p)}%</span>`:''}</td>
+      <td><div class="flex items-center gap-1.5"><input type="number" min="0" data-stock-id="${p.id}" value="${p.stock}" class="inp inp-sm !w-20"><button data-action="save-stock" data-id="${p.id}" class="btn btn-outline btn-sm">Save</button></div></td>
+      <td class="font-700">${p.sold}</td>
+      <td>${p.status==='active'?'<span class="chip bg-pine-100 text-pine-700">Live</span>':p.status==='pending'?'<span class="chip bg-gold-100 text-gold-700"><i class="fa-solid fa-clock"></i>Pending approval</span>':'<span class="chip bg-flame-100 text-flame-500">Rejected</span>'}</td>
+      <td class="text-right whitespace-nowrap">
+        <button data-action="edit-product" data-id="${p.id}" class="btn btn-outline btn-sm mr-1"><i class="fa-regular fa-pen-to-square"></i></button>
+        <button data-action="delete-product" data-id="${p.id}" class="btn btn-outline btn-sm hover:!border-flame-500 hover:!text-flame-500"><i class="fa-regular fa-trash-can"></i></button>
+      </td></tr>`).join('')||'<tr><td colspan="6" class="text-center py-12"><i class="fa-regular fa-box-open text-3xl text-cream-200"></i><p class="font-800 mt-2">No products yet</p><p class="text-[12px] text-ink-400 font-600 mt-1">Add your first product — it goes live after admin approval.</p></td></tr>'}
+    </tbody></table></div></div>`;
+}
+function renderVendorOrders(){
+  const vid=SESSION.vendorId;
+  const orders=vendorOrders(vid);
+  const myAmount=o=>o.items.filter(i=>i.vendorId===vid).reduce((a,i)=>a+i.price*i.qty,0);
+  return `
+  <div class="flex items-center gap-3 mb-4">
+    <p class="text-[13px] font-700 text-ink-600"><b class="text-pine-900">${orders.length}</b> order(s) contain your products</p>
+  </div>
+  <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="tbl">
+    <thead><tr><th>Order</th><th>Customer</th><th>My items</th><th>My amount</th><th>Order status</th><th class="text-right">Fulfilment</th></tr></thead>
+    <tbody>${orders.map(o=>{
+      const mine=o.items.filter(i=>i.vendorId===vid);
+      const done=o.readyFlags[vid]||['Delivered','Cancelled'].includes(o.status);
+      return `<tr>
+      <td><p class="font-800 text-pine-800">${o.id}</p><p class="text-[10.5px] text-ink-400 font-600">${fmtDate(o.createdAt)}</p></td>
+      <td><p class="font-700">${esc(o.customer.name)}</p><p class="text-[11px] text-ink-400 font-600">${esc(o.customer.city)}</p></td>
+      <td class="min-w-[180px]">${mine.map(i=>`<p class="text-[12px] font-700">${esc(i.title)} <span class="text-ink-400">× ${i.qty}</span></p>`).join('')}</td>
+      <td class="font-800">${fmt(myAmount(o))}</td>
+      <td>${statusChip(o.status)}</td>
+      <td class="text-right">${done
+        ?'<span class="chip bg-pine-100 text-pine-700"><i class="fa-solid fa-check"></i>Ready to ship</span>'
+        :`<button data-action="mark-ready" data-id="${o.id}" class="btn btn-gold btn-sm"><i class="fa-solid fa-box"></i>Mark Ready to Ship</button>`}</td>
+      </tr>`;}).join('')||'<tr><td colspan="6" class="text-center text-ink-400 font-600 py-12">No orders containing your products yet.</td></tr>'}
+    </tbody></table></div></div>`;
+}
+function markReady(orderId){
+  const o=DB.orders.find(o=>o.id===orderId);if(!o)return;
+  o.readyFlags[SESSION.vendorId]=true;saveDB();
+  toast(orderId+' marked as ready to ship — admin has been notified.','success');
+  renderVendorTab();
+}
+function saveStock(pid){
+  const p=byId(pid);if(!p)return;
+  const inp=document.querySelector('[data-stock-id="'+pid+'"]');
+  p.stock=Math.max(0,parseInt(inp.value)||0);saveDB();
+  toast('Stock updated for '+p.title+' → '+p.stock+' units.','success');
+  renderVendorTab();
+}
+
+/* ══════════ RENDER ALL ══════════ */
+function renderAll(){
+  document.title=DB.settings.storeName+' — Multi-Portal Commerce';
+  $('#usp-free').textContent='Free over '+fmt(DB.settings.freeShipOver);
+  renderTicker();renderHero();renderFlash();renderCats();renderGrid();renderBadges();renderCart();renderAuthArea();
+  if(document.body.dataset.portal==='admin'&&SESSION&&SESSION.role==='admin')renderAdmin();
+  if(document.body.dataset.portal==='vendor'&&SESSION&&SESSION.role==='vendor')renderVendor();
+}
+
+/* ══════════ GLOBAL EVENTS ══════════ */
+document.addEventListener('click',e=>{
+  /* portal menu outside click */
+  if(!e.target.closest('#portal-wrap'))$('#portal-menu').classList.add('hidden');
+  const el=e.target.closest('[data-action]');if(!el)return;
+  const a=el.dataset.action,id=el.dataset.id;
+  switch(a){
+    case 'toggle-portal-menu': $('#portal-menu').classList.toggle('hidden');break;
+    case 'select-portal': selectPortal(el.dataset.portal);break;
+    case 'go-store': switchView('store');break;
+    case 'open-auth': openAuth(el.dataset.portal==='store'?'admin':el.dataset.portal,'login');break;
+    case 'auth-tab': setAuthTab(el.dataset.tab);break;
+    case 'logout': logout();break;
+    case 'toggle-mobile-search': $('#mobile-search').classList.toggle('hidden');if(!$('#mobile-search').classList.contains('hidden'))$('#search-input-m').focus();break;
+    case 'clear-search': $('#search-input').value='';STATE.filters.q='';renderGrid();break;
+    case 'open-track': openTrack();break;
+    case 'track-try': $('#track-input').value='ORD-7208';lookupTrack();break;
+    case 'track-try-phone': $('#track-input').value='0312-9988776';lookupTrack();break;
+    case 'open-wish': renderWish();openDrawer('drawer-wish');break;
+    case 'open-cart': renderCart();openDrawer('drawer-cart');break;
+    case 'close-modal': closeModal(el.dataset.target);break;
+    case 'close-drawer': closeDrawer(el.dataset.target);break;
+    case 'confirm-yes': closeModal('modal-confirm');if(confirmCb){confirmCb();confirmCb=null;}break;
+    case 'goto-shop': closeModal('modal-checkout');closeDrawer('drawer-cart');closeDrawer('drawer-wish');switchView('store');setTimeout(()=>$('#shop-section').scrollIntoView({behavior:'smooth'}),80);break;
+    case 'wish-move': {
+      const p=byId(id);
+      if(addToCart(id)){
+        WISH=WISH.filter(w=>w!==id);saveWish();renderBadges();renderWish();renderGrid();
+      }
+      break;}
+    case 'demo-link': toast('This is a demo link — hook it to a real page in production.','info');break;
+    case 'copy-code': (navigator.clipboard?navigator.clipboard.writeText(el.dataset.code):Promise.reject()).then(()=>toast('Code '+el.dataset.code+' copied to clipboard!','success')).catch(()=>toast('Code: '+el.dataset.code,'info'));break;
+    case 'copy-success-id': {const t=$('#success-order-id').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Order ID copied!','success')).catch(()=>toast('Order ID: '+t,'info'));break;}
+    case 'track-success-order': closeModal('modal-checkout');openTrack(STATE.lastOrder);break;
+    /* hero */
+    case 'slide-prev': goSlide(STATE.slide-1);startHeroTimer();break;
+    case 'slide-next': goSlide(STATE.slide+1);startHeroTimer();break;
+    case 'slide-dot': goSlide(+el.dataset.i);startHeroTimer();break;
+    /* catalog */
+    case 'set-cat': setCat(el.dataset.cat);break;
+    case 'clear-filters': clearFilters();break;
+    case 'open-product': openProduct(id);break;
+    case 'quick-add': addToCart(id);break;
+    case 'toggle-wish': {
+      const ix=WISH.indexOf(id);
+      if(ix>-1){WISH.splice(ix,1);toast('Removed from wishlist.','info');}
+      else{WISH.push(id);toast('Saved to wishlist.','success');}
+      saveWish();renderBadges();renderGrid();
+      if(STATE.pm&&STATE.pm.id===id)renderPM();
+      if($('#drawer-wish').classList.contains('show'))renderWish();
+      break;}
+    /* product modal */
+    case 'pm-thumb': STATE.pm.img=+el.dataset.i;renderPM();break;
+    case 'pm-size': STATE.pm.size=el.dataset.val;renderPM();break;
+    case 'pm-color': STATE.pm.color=el.dataset.val;renderPM();break;
+    case 'pm-qty': {const p=byId(STATE.pm.id);STATE.pm.qty=Math.min(p.stock,Math.max(1,STATE.pm.qty+ +el.dataset.d));renderPM();break;}
+    case 'pm-add': addToCart(STATE.pm.id,STATE.pm.qty,STATE.pm.size,STATE.pm.color);break;
+    case 'pm-buy': if(addToCart(STATE.pm.id,STATE.pm.qty,STATE.pm.size,STATE.pm.color,true)){closeModal('modal-product');openCheckout();}break;
+    /* cart */
+    case 'cart-qty': {const ci=CART.find(c=>cartKey(c)===el.dataset.key);if(!ci)break;const p=byId(ci.pid);const nq=ci.qty+ +el.dataset.d;
+      if(nq<=0){CART=CART.filter(c=>c!==ci);}else if(nq>p.stock){toast('Only '+p.stock+' in stock.','warn');break;}else ci.qty=nq;
+      saveCart();renderBadges();renderCart();break;}
+    case 'cart-remove': CART=CART.filter(c=>cartKey(c)!==el.dataset.key);saveCart();renderBadges();renderCart();toast('Item removed from cart.','info');break;
+    case 'apply-coupon': applyCoupon();break;
+    case 'remove-coupon': APPLIED_COUPON='';saveCart();renderCart();toast('Coupon removed.','info');break;
+    case 'open-checkout': openCheckout();break;
+    /* admin */
+    case 'open-admin-sidebar': $('#admin-sidebar').classList.remove('-translate-x-full');$('#admin-backdrop').classList.remove('hidden');break;
+    case 'close-admin-sidebar': $('#admin-sidebar').classList.add('-translate-x-full');$('#admin-backdrop').classList.add('hidden');break;
+    case 'admin-tab': setAdminTab(el.dataset.tab);break;
+    case 'admin-ptab': STATE.adminPTab=el.dataset.tab;renderAdminTab();break;
+    case 'new-product': openProductForm(null);break;
+    case 'edit-product': openProductForm(id);break;
+    case 'delete-product': {const p=byId(id);askConfirm('Delete product?','"'+p.title+'" will be permanently removed from the catalogue.',()=>{DB.products=DB.products.filter(x=>x.id!==id);saveDB();renderAll();toast('Product deleted.','info');});break;}
+    case 'approve-product': {const p=byId(id);p.status='active';saveDB();renderAll();toast('"'+p.title+'" approved & published to the storefront.','success');break;}
+    case 'reject-product': {const p=byId(id);p.status='rejected';saveDB();renderAll();toast('"'+p.title+'" rejected.','warn');break;}
+    case 'approve-vendor': {const v=vendorById(id);v.status='approved';saveDB();renderAll();toast(v.store+' approved as a seller.','success');break;}
+    case 'reject-vendor': {const v=vendorById(id);askConfirm((v.status==='pending'?'Reject':'Suspend')+' vendor?',v.store+' will lose access to the vendor portal.',()=>{v.status='rejected';saveDB();renderAll();toast(v.store+' has been '+(v.status)+'','warn');});break;}
+    case 'print-invoice': printInvoice(id);break;
+    case 'new-coupon': $('#cp-heading').textContent='New Coupon';$('#cp-id').value='';$('#cp-code').value='';$('#cp-percent').value='';$('#cp-expiry').value=iso(Date.now()+14*DAY);openModal('modal-coupon-form');break;
+    case 'edit-coupon': {const c=DB.coupons.find(c=>c.id===id);$('#cp-heading').textContent='Edit Coupon';$('#cp-id').value=c.id;$('#cp-code').value=c.code;$('#cp-percent').value=c.percent;$('#cp-expiry').value=c.expiry||'';openModal('modal-coupon-form');break;}
+    case 'delete-coupon': askConfirm('Delete coupon?','Customers will no longer be able to redeem this code.',()=>{DB.coupons=DB.coupons.filter(c=>c.id!==id);saveDB();renderAdminTab();toast('Coupon deleted.','info');});break;
+    case 'toggle-coupon': {const c=DB.coupons.find(c=>c.id===id);c.active=!c.active;saveDB();renderAdminTab();toast('Coupon '+c.code+' '+(c.active?'enabled':'disabled')+'.','info');break;}
+    case 'new-banner': $('#bn-heading').textContent='New Hero Banner';$('#bn-id').value='';$('#bn-kicker').value='';$('#bn-title').value='';$('#bn-sub').value='';$('#bn-cta').value='Shop now';$('#bn-img').value='';$('#bn-preview').src=FALLBACK_IMG;openModal('modal-banner-form');break;
+    case 'edit-banner': {const b=DB.banners.find(b=>b.id===id);$('#bn-heading').textContent='Edit Hero Banner';$('#bn-id').value=b.id;$('#bn-kicker').value=b.kicker||'';$('#bn-title').value=b.title;$('#bn-sub').value=b.sub||'';$('#bn-cta').value=b.cta||'';$('#bn-img').value=b.img||'';$('#bn-preview').src=b.img||FALLBACK_IMG;openModal('modal-banner-form');break;}
+    case 'delete-banner': askConfirm('Delete banner?','This slide will be removed from the storefront hero slider.',()=>{DB.banners=DB.banners.filter(b=>b.id!==id);saveDB();renderAdminTab();renderHero();toast('Banner deleted.','info');});break;
+    case 'toggle-banner': {const b=DB.banners.find(b=>b.id===id);b.active=!b.active;saveDB();renderAdminTab();renderHero();toast('Banner '+(b.active?'is now live on the storefront.':'hidden from the storefront.'),'info');break;}
+    case 'export-data': askConfirm('Export JSON backup?','Downloads the entire database — products, categories, orders, vendors, coupons, banners and settings — as a JSON file.',()=>exportData());break;
+    case 'import-data': $('#import-file').click();break;
+    case 'clear-all-data': clearAllData();break;
+    /* vendor */
+    case 'open-vendor-sidebar': $('#vendor-sidebar').classList.remove('-translate-x-full');$('#vendor-backdrop').classList.remove('hidden');break;
+    case 'close-vendor-sidebar': $('#vendor-sidebar').classList.add('-translate-x-full');$('#vendor-backdrop').classList.add('hidden');break;
+    case 'vendor-tab': setVendorTab(el.dataset.tab);break;
+    case 'mark-ready': markReady(id);break;
+    case 'save-stock': saveStock(id);break;
+  }
+});
+document.addEventListener('submit',e=>{
+  switch(e.target.id){
+    case 'form-login': handleLogin(e);break;
+    case 'form-register': handleRegister(e);break;
+    case 'form-checkout': handleCheckout(e);break;
+    case 'form-track': e.preventDefault();lookupTrack();break;
+    case 'form-product': handleProductForm(e);break;
+    case 'form-settings': saveSettings(e);break;
+    case 'form-coupon': {e.preventDefault();
+      const cid=$('#cp-id').value;
+      const data={code:$('#cp-code').value.trim().toUpperCase().replace(/\s+/g,''),percent:Math.min(90,Math.max(1,parseInt($('#cp-percent').value)||0)),expiry:$('#cp-expiry').value};
+      if(!data.code){toast('Enter a coupon code.','warn');return;}
+      if(cid){Object.assign(DB.coupons.find(c=>c.id===cid),data);toast('Coupon updated.','success');}
+      else{
+        if(DB.coupons.some(c=>c.code===data.code)){toast('That code already exists.','error');return;}
+        DB.coupons.push({id:'c'+Date.now(),...data,active:true});toast('Coupon '+data.code+' created — live in customer carts now.','success');
+      }
+      saveDB();closeModal('modal-coupon-form');renderAdminTab();break;}
+    case 'form-banner': {e.preventDefault();
+      const bid=$('#bn-id').value;
+      const data={kicker:$('#bn-kicker').value.trim(),title:$('#bn-title').value.trim(),sub:$('#bn-sub').value.trim(),cta:$('#bn-cta').value.trim()||'Shop now',img:$('#bn-img').value.trim()||IMG.heroA};
+      if(bid){Object.assign(DB.banners.find(b=>b.id===bid),data);toast('Banner updated — storefront refreshed.','success');}
+      else{DB.banners.push({id:'b'+Date.now(),...data,active:true});toast('Banner published to the hero slider.','success');}
+      saveDB();closeModal('modal-banner-form');renderHero();renderAdminTab();break;}
+    case 'form-newsletter': e.preventDefault();$('#nl-email').value='';toast("You're on the list! Watch your inbox for flash-sale alerts.",'success');break;
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.change==='sort'){STATE.filters.sort=t.value;renderGrid();}
+  if(t.dataset.change==='order-filter'){STATE.adminOFilter=t.value;renderAdminTab();}
+  if(t.dataset.change==='order-status'){setOrderStatus(t.dataset.id,t.value);}
+  if(t.id==='import-file'&&t.files[0]){
+    const f=t.files[0];t.value='';
+    askConfirm('Import JSON restore?','This REPLACES all current data (products, orders, vendors, coupons, banners, categories, settings) with the contents of "'+f.name+'".',()=>importData(f));
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.input==='search'){STATE.filters.q=t.value.trim().toLowerCase();const other=t.id==='search-input'?'#search-input-m':'#search-input';$(other).value=t.value;renderGrid();}
+  if(t.dataset.input==='price'){STATE.filters.maxPrice=+t.value;$('#price-label').textContent=DB.settings.currency+' '+(+t.value).toLocaleString('en-PK');renderGrid();}
+  if(t.dataset.input==='admin-search'){STATE.adminPSearch=t.value;renderAdminTab();const nx=document.querySelector('[data-input="admin-search"]');if(nx){nx.focus();nx.setSelectionRange(nx.value.length,nx.value.length);}}
+  if(t.id==='pf-image-url'){$('#pf-preview').src=t.value.trim()||FALLBACK_IMG;}
+  if(t.id==='bn-img'){$('#bn-preview').src=t.value.trim()||FALLBACK_IMG;}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='pf-image-file'&&e.target.files[0]){
+    const r=new FileReader();r.onload=ev=>$('#pf-preview').src=ev.target.result;r.readAsDataURL(e.target.files[0]);
+  }
+});
+document.addEventListener('keydown',e=>{
+  /* content protection */
+  const k=e.key.toUpperCase();
+  if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(k))||(e.ctrlKey&&!e.shiftKey&&['U','S'].includes(k))){
+    e.preventDefault();toast('Shortcut blocked — storefront content is protected.','info');return;
+  }
+  if(e.key==='Escape'){
+    const open=$$('.modal.show');if(open.length){closeModal(open[open.length-1].id);return;}
+    $$('.drawer.show').forEach(d=>closeDrawer(d.id));
+    $('#portal-menu').classList.add('hidden');
+  }
+});
+let lastCtxToast=0;
+document.addEventListener('contextmenu',e=>{
+  if(e.target.closest('input,textarea'))return;
+  e.preventDefault();
+  const now=Date.now();
+  if(now-lastCtxToast>2500){toast('Right-click is disabled on this store.','info');lastCtxToast=now;}
+});
+
+/* ══════════ INIT ══════════ */
+(async function init(){
+  $('#year').textContent=new Date().getFullYear();
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+  $$('.reveal').forEach(el=>io.observe(el));
+  await bootDatabase();
+  if(SESSION){
+    if(SESSION.role==='admin'){switchView('admin');renderAdmin();}
+    else if(SESSION.role==='vendor'){switchView('vendor');renderVendor();}
+  }
+  renderAll();startHeroTimer();tickFlash();setInterval(tickFlash,1000);
+  /* touch swipe for the hero slider on mobile */
+  const heroEl=$('#hero');let touchX0=null;
+  heroEl.addEventListener('touchstart',e=>{touchX0=e.changedTouches[0].clientX;},{passive:true});
+  heroEl.addEventListener('touchend',e=>{
+    if(touchX0===null)return;
+    const dx=e.changedTouches[0].clientX-touchX0;touchX0=null;
+    if(Math.abs(dx)>45){goSlide(STATE.slide+(dx<0?1:-1));startHeroTimer();}
+  },{passive:true});
+  setTimeout(()=>{
+    if(window.__freshSeed)toast('First run: starter catalogue seeded into your permanent local database (IndexedDB).','info');
+    else if(window.__emptyStart)toast('No saved data was found — a fresh empty database was created.','warn');
+    else toast('Welcome to Shopora! All changes are saved permanently in this browser.','info');
+  },900);
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7008430786bfa6d',t:'MTc5ODI5MjYyNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7008430786bfa6d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
